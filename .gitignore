@@ -1,0 +1,39 @@
+# 本地校内材料与含个人信息的索引
+/docs/材料/
+/docs/校内材料索引.md
+*.doc
+*.docx
+*.ppt
+*.pptx
+~$*
+
+# 原型源文件与本地构建产物共用目录，只跟踪 V0.3 生成脚本和必要输入
+/.build/*
+!/.build/fm-ui.html
+!/.build/fm-main.js
+!/.build/fm2-art.js
+!/.build/fm2-visual.css
+!/.build/fm3-build.cjs
+!/.build/fm3-status.css
+!/.build/fm3-status.js
+!/.build/fm3-shell.js
+!/.build/fm3-flow.js
+!/.build/fm3-ship.js
+!/.build/fm3-metrics.js
+!/.build/fm3-events.js
+
+# 本地依赖、运行环境和凭据
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.log
+.DS_Store
+Thumbs.db

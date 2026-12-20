@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FlowMind · 智流 ｜ 交互原型 V0.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1a1b1f;background:white;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--ink:#17181a;--muted:#73767e;--line:#e9eaec;--red:#b44232;font-variant-numeric:tabular-nums}button,select,input,textarea{font:inherit;color:inherit}button,a,select{cursor:pointer;touch-action:manipulation}button,a{transition:transform .16s,opacity .16s}button{padding:0;background:none;border:none;text-align:left}button:active,a:active{transform:scale(.975)}button:disabled{opacity:.4;cursor:default}button:hover,a:hover{opacity:.77}svg{flex:none;vertical-align:middle}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #60646c;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.34;letter-spacing:-.8px}h2{font-size:18px;letter-spacing:-.3px}h3{font-size:15px}small,.sml{font-size:12px;color:var(--muted)}.sub{color:var(--muted);font-size:13px}.flex,.spread,.action,.primary,.ghost,.navbtn,.logo,.chip,.ico,.counter,.bubble,.kicker,.tag,.tabs{display:flex;align-items:center;gap:9px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.ico{width:34px;height:34px;justify-content:center;border-radius:8px}.ico:hover,.ghost:hover,.navbtn:hover,.tr:hover,.chip:hover,a:hover{background:#f4f4f5;opacity:1}.action,.primary,.ghost,.chip,.tag{font-size:13px;border-radius:9px;min-height:36px;padding:7px 13px;justify-content:center}.primary{background:var(--ink);color:#fff}.ghost,.chip,select{border:1px solid #e1e2e5;background:white}.tag{min-height:24px;padding:2px 7px;border-radius:5px;font-size:12px;background:#f5f6f7;color:#53565b;white-space:nowrap}.alert{background:#fdf1ed;color:var(--red)}.red{color:var(--red)}
+#app{display:grid;grid-template-columns:221px minmax(0,1fr);height:100dvh;overflow:hidden}#side{display:flex;flex-direction:column;padding:22px 14px 16px;gap:4px;background:#f8f9fa;border-right:1px solid var(--line);overflow:auto}.logo{font-size:19px;font-weight:700;letter-spacing:-.6px;padding:0 9px 22px}.logo small{font-size:13px;font-weight:500;letter-spacing:1px}.logo i,.spark{height:31px;width:31px;display:grid;place-items:center;color:white;background:var(--ink);border-radius:10px}.navbtn{color:#50535b;padding:10px 12px;border-radius:9px;gap:11px;width:100%;font-size:14px;min-height:40px}.navbtn.on{background:#e9ebed;color:#161719;font-weight:600}.counter{margin-left:auto;background:#ededee;color:#5c6066;font-size:11px;min-width:20px;justify-content:center;border-radius:6px}.on .counter{background:white}.navlabel,.kicker{font-size:12px;letter-spacing:.25px;color:var(--muted)}.navlabel{padding:22px 12px 6px}.foot{margin-top:auto;padding-top:30px}.identity{border-top:1px solid #e8e9eb;padding:16px 6px 1px;display:flex;align-items:center;gap:10px;margin-top:10px}.av{width:32px;height:32px;background:#e2e5e8;display:grid;place-items:center;border-radius:50%;font-weight:600}#work{min-width:0;display:flex;flex-direction:column;height:100dvh}#top{min-height:61px;padding:0 29px;border-bottom:1px solid #f2f2f3;font-size:13px}#content{flex:1;min-height:0;overflow:auto}#shipping{height:100%;overflow:auto}.page{max-width:1070px;padding:42px 44px 60px;margin:auto}.home{max-width:870px;margin:0 auto;padding:clamp(42px,9vh,106px) 36px 48px;position:relative}.hero{position:relative;min-height:121px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;margin-bottom:19px}.hero h1{font-size:33px;font-weight:600;letter-spacing:-1.1px;margin-bottom:10px}.hero p{color:#6c7076;font-size:15px}.scene{width:39%;position:absolute;right:0;bottom:-19px;color:#585e68;pointer-events:none}.scene svg{width:100%;height:auto}
+.composer{border:1px solid #dfe0e3;background:white;border-radius:19px;box-shadow:0 5px 16px #18203008,0 1px 3px #18203004;padding:16px 16px 13px;position:relative}.composer:focus-within{border-color:#95989e}.composer textarea{display:block;width:100%;outline:0;border:0;background:none;resize:none;height:65px;font-size:15px;line-height:1.55;padding:1px 3px}.composer textarea::placeholder{color:#8b8f96}.send{background:var(--ink);color:#fff;width:35px;height:35px;border-radius:11px;justify-content:center;display:grid;place-items:center}.suggest{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}.chip{color:#42464c;border-radius:20px;font-size:13px;min-height:35px;padding:6px 13px}.tasks{margin-top:50px}.tasks>.spread{margin-bottom:14px}.tasks h2{font-size:16px}.count{color:#868a91;font-weight:400;margin-left:7px;font-size:14px}
+.table{width:100%}.tr,.th{display:grid;grid-template-columns:1.05fr 1.7fr 1.28fr 1.1fr 16px;gap:12px;min-height:63px;align-items:center;border-bottom:1px solid var(--line);width:100%;padding:0 12px;font-size:13px}.tr .tag{justify-self:start}.tr b{font-size:13px;font-weight:600}.th{color:var(--muted);font-size:12px;min-height:38px;background:#f8f9fa;border-radius:8px;border:none}.route{display:flex;gap:8px;align-items:center}.route svg,.chev{color:#969ba3}.title{margin-bottom:24px}.title p{margin-top:6px}.filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 22px}select,.filter input,.field{padding:8px 10px;border-radius:8px;font-size:13px;background:white;border:1px solid #dddfe3;max-width:100%}.filter input{width:160px}.filter .action{padding:6px;color:#656a70}
+.split{display:grid;grid-template-columns:minmax(320px,39%) minmax(0,1fr);height:100%;min-height:0}.talk{display:flex;flex-direction:column;padding:24px;min-width:0;min-height:0;border-right:1px solid var(--line)}.messages{flex:1;overflow:auto;padding:20px 0;min-height:100px}.msg{margin:0 2px 22px;line-height:1.85;overflow-wrap:anywhere}.msg.me{margin-left:auto;max-width:90%;width:fit-content;background:#f3f4f5;padding:9px 14px;border-radius:16px 16px 4px 16px}.bot{display:flex;align-items:flex-start;gap:10px}.spark{width:26px;height:26px;border-radius:8px;flex:none}.talk .composer{padding:12px;border-radius:14px;margin-top:12px}.talk .composer textarea{height:53px;font-size:14px}.talk .chip{font-size:12px;padding:4px 10px}.res{padding:28px;min-width:0;overflow:auto;container-type:inline-size}.res .sub{margin-top:6px}.res .tr,.res .th{padding-left:6px;padding-right:6px}
+.empty{text-align:center;color:var(--muted);padding:48px 12px}.empty p{margin:12px auto}.track{margin:26px 0 22px}.step{display:flex;gap:15px;position:relative;min-height:69px}.step:before{content:'';display:block;flex:none;margin-top:6px;width:8px;height:8px;background:#c9cdd2;border-radius:50%}.step:first-child:before{background:#15171a}.step:not(:last-child):after{content:'';position:absolute;top:18px;left:3px;bottom:-4px;border-left:1px solid #ddd}.step p{margin-top:3px}.box{padding:20px;border:1px solid var(--line);border-radius:14px;margin:16px 0}.box .spread+.spread{margin-top:14px}.box p{margin:7px 0}.notice{padding:12px 14px;background:#f8f9fa;border-radius:10px;font-size:13px;margin:15px 0}.back{margin-bottom:22px;color:#62666d;font-size:13px;min-height:32px}.tabs{gap:3px;background:#f1f2f3;border-radius:9px;padding:3px;width:fit-content}.tabs button{color:#65686e;border-radius:7px;padding:7px 14px;font-size:13px}.tabs button.on{background:white;color:#111;box-shadow:0 1px 3px #0001}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:22px 0;margin:18px 0 26px}.metrics>div{padding-left:20px;border-left:1px solid var(--line)}.metrics>div:first-child{padding:0;border:none}.metrics strong{display:block;font-size:28px;letter-spacing:-.6px;margin-top:5px}.bar{height:10px;background:#f3f4f6;border-radius:4px;margin-top:12px;overflow:hidden}.bar div{height:100%;background:#424953;border-radius:4px;transform-origin:left;animation:grow .34s ease-out}.barrow{display:block;width:100%;margin:24px 0}.refgrid a{display:flex;align-items:center;justify-content:space-between;padding:14px 6px;border-bottom:1px solid var(--line);gap:10px}.refgrid small{display:block;margin-top:3px}.refgrid{margin-top:12px}
+dialog{width:min(520px,94vw);border:1px solid #eee;box-shadow:0 14px 44px #17191f15;border-radius:17px;padding:24px;max-height:88dvh;color:inherit}dialog::backdrop{background:#11182048}dialog .field{width:100%;font-size:14px;resize:vertical}dialog .primary{width:100%;margin-top:18px}#shade,.mob{display:none}.intro,dialog[open],.msg,.tr,.box{animation:appear .23s ease-out}.leave{animation:away .14s ease-in forwards!important}@keyframes appear{from{opacity:0;transform:translateY(5px)}}@keyframes away{to{opacity:0;transform:translateY(-3px)}}@keyframes grow{from{transform:scaleX(.01)}}
+@container(max-width:520px){.th,.tr{grid-template-columns:1fr 1.5fr 1fr 16px;gap:6px}.tr .status,.th .status{display:none}}
+@media(max-width:1150px){.split{grid-template-columns:350px minmax(0,1fr)}.talk,.res{padding:18px}.hero p{max-width:62%}}
+@media(max-width:1020px){#app{display:block}#side{display:none;position:fixed;inset:0 auto 0 0;z-index:6;width:245px}#side.open{display:flex;animation:appear .19s}#shade.open{display:block;background:#13161a55;position:fixed;inset:0;z-index:5}.mob{display:flex}.desk{display:none}#top{padding:0 17px}.page{padding:26px 22px}.narrow{display:none}}
+@media(max-width:860px){.split{display:block}.talk,.res{height:100%;border:none}.split.tableUp .talk,.split:not(.tableUp) .res{display:none}.split .mob{display:flex}}
+@media(min-width:861px){.split .mob{display:none}}
+@media(max-width:680px){button:not(.tr),.chip,.ico,.send,select,.back,.navbtn,a{min-height:44px;min-width:44px}input,textarea,select,.composer textarea,.talk .composer textarea,.field,.filter input,dialog .field{font-size:16px}.home{padding:30px 17px}.hero h1{font-size:26px}.hero{min-height:110px}.hero p{font-size:13px}.scene{width:40%}.suggest{gap:7px}.chip{font-size:12px;padding:5px 10px}.th,.tr{grid-template-columns:1fr 1.5fr 1fr 15px;padding:0 5px;gap:6px}.tr .status,.th .status{display:none}.tasks{margin-top:30px}.tasks>.spread{margin-bottom:8px}.route{gap:4px}.page,.res,.talk{padding:18px 15px}h1{font-size:25px}.metrics strong{font-size:21px}.metrics>div{padding-left:9px}.box{padding:15px}.box .spread,.title{flex-wrap:wrap}.filter{gap:6px}.filter select{padding:6px}.tag{white-space:normal}.mobilehide{display:none}#top{padding:0 11px}dialog{padding:18px}.tabs button{padding:6px 12px}.filter input{width:100%}.logo{padding-right:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:1020px){.navbtn,.ico,.chip,.primary,.ghost,.action,.send,.tabs button,.back,.filter select{min-height:44px;min-width:44px}.field,.filter input,.composer textarea,.talk .composer textarea,.filter select,dialog .field{font-size:16px}#shipping button,#shipping .ship-tabs button,#shipping input{min-height:44px!important}#shipping input{font-size:16px!important}}
+@media(max-width:580px){#shipping .ship-phone{grid-column:auto!important}#shipping .ship-fields:has(.ship-phone){grid-template-columns:1fr!important}.tasks>.spread{gap:3px}.logo .sml{display:none}}
+@media(max-width:360px){.hero h1{font-size:23px}.hero p{font-size:12px}.route{gap:2px}.tr,.th{font-size:12px}.metrics strong{font-size:18px}.tag{font-size:11px}.res>.spread{gap:0}.res h2{font-size:15px}}
+@media(min-width:1100px){.home{padding-top:clamp(28px,7vh,84px)}.tasks{margin-top:38px}}
+@media(prefers-reduced-motion:no-preference){@supports(view-transition-name:none){::view-transition-old(root){animation:away .13s ease both}::view-transition-new(root){animation:appear .2s ease both}}}
+body{color:#191a1d;--line:#e7e8ec;--muted:#686d77;--ink:#191a1d;--red:#b43829;font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+#side{padding:19px 14px 16px;background:#f8f9fa}.logo{padding:0 8px 18px;font-size:20px}.logo i{height:32px;width:32px;border-radius:9px}.logo small{font-weight:600;font-size:14px}.navlabel{padding-top:14px;margin:4px 0 2px}.navbtn{font-size:14px;color:#4c5059;padding:10px 13px;gap:12px}.navbtn svg{width:17px;height:17px}.routebox svg{max-width:100%}.navbtn.on{background:#e9ebee}.foot .navbtn{font-size:13px}.identity{padding-inline:10px 0}.identity button{margin-left:auto}.ellipsis{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#top{padding:0 25px 0 18px;min-height:62px;border-color:var(--line)}#top>.flex{gap:10px}.demoLabel{font-size:12px;color:var(--muted)}.role{padding:3px;background:#f2f3f5;gap:1px}.role button{min-height:26px;padding:4px 13px;font-size:12px}.role button.on{font-weight:600}.desk{display:flex}.hotkey{display:flex;gap:4px;align-items:center}#metrics{height:100%;overflow:auto}
+.home{max-width:926px;padding:clamp(20px,5.7vh,78px) 36px 48px}.hero{height:151px;margin-bottom:13px}.hero h1{font-size:33px;margin:10px 0 9px;letter-spacing:-1px}.hero p{color:#60636c;font-size:14px}.date{font-size:13px;gap:7px}.hero p b{color:#212326;font-weight:600}.art{width:46%;position:absolute;right:-3px;bottom:0;pointer-events:none}.art svg{display:block;width:100%;height:auto}
+.composer{border-radius:17px;padding:17px 18px 15px;border:1px solid #d9dce1;box-shadow:0 5px 18px #2d354609,0 2px 5px #22262d06}.composer textarea{font-size:16px;height:63px}.inputTools{font-size:12px;color:#696f78;gap:7px}.send{border-radius:50%;width:34px;height:34px}.suggest{gap:8px}.chip{border-radius:9px;font-size:13px;min-height:36px;gap:7px}.chip svg{color:#585d63}.tasks{margin-top:42px}.tasks h2{font-size:17px}.tasks h2 .counter{font-size:12px;background:#f1f2f4}.tasks .action{color:#5f646b;padding-right:0}.tasks>.spread{margin-bottom:10px}
+.table{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white}.tr,.th{min-height:58px;grid-template-columns:1fr 1.24fr 1.05fr 1fr 15px;padding:0 20px;font-size:14px}.tr:last-child{border-bottom:none}.tr b{font-size:14px;letter-spacing:.2px}.th{font-size:12px;min-height:39px;border-radius:0;background:#f8f9fa;border-bottom:1px solid var(--line)}.tr .status{color:#50545c;font-size:13px;gap:7px}.route{overflow-wrap:anywhere;min-width:0}.route svg{margin:0 3px}.tag{padding:3px 8px;border-radius:6px}.alert{background:#fff1ed}.talk{padding:22px 24px}.talk .action{color:var(--muted);padding-right:0}.talk .hotkey{display:none}.talk .chip{font-size:12px;white-space:nowrap}.talk .suggest{gap:6px}.cond{display:block;margin-top:9px;font-size:12px;color:#575c66;border-left:2px solid #dadee4;padding:2px 8px}.res .tr,.res .th{padding:0 14px}.res .tr{font-size:13px}.res .filter{margin:23px 0 14px}.footnote{display:flex;align-items:center;gap:6px;margin-top:15px;color:#70757f;font-size:12px}.res .th .status{white-space:nowrap}.filter select{max-width:100%;color:#36393f;padding-right:5px}.inputTools span{color:#bfc4ce}
+.det{padding:30px 32px 48px;max-width:760px;margin:auto;overflow-wrap:anywhere}.res .det{padding:0}.back{margin-bottom:13px}.routebox{padding:23px 0;display:flex;gap:20px;align-items:center;justify-content:space-between}.routebox>div{max-width:35%}.routebox>div:last-child{text-align:right}.routebox h2{font-size:22px;margin-top:4px}.journey{position:relative;flex:1;text-align:center;color:#59606b}.journey:before{content:'';position:absolute;left:0;right:0;top:50%;border-bottom:1px dashed #ccd1d8}.journey svg{position:relative;background:white;box-shadow:0 0 0 7px white}.nextBox{padding:19px;border:1px solid var(--line);background:#fafafb;border-radius:14px;margin:14px 0}.nextBox p,.guide p,.qt p{color:#646975;margin:7px 0 14px;font-size:13px;line-height:1.75}.nextBox .red{color:var(--red)}.nextBox .notetxt{color:#222}.nextBox .primary{min-height:39px}.mQuote b{font-size:23px}.switchLink{font-size:13px;color:#40444b;margin-top:11px;min-height:32px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#d4d6d9}
+.kv{display:flex;gap:10px;justify-content:space-between;padding:11px 0;align-items:center;border-bottom:1px solid #f0f1f2;text-align:right;font-size:14px}.kv>.sub{flex:none;margin-top:0;text-align:left}.groupTitle{margin:24px 0 6px}.qt{padding:12px 0;border-bottom:1px solid var(--line)}.fLabel{display:block;margin:16px 0;font-size:13px}.fLabel input,.fLabel textarea,.fLabel select{display:block;margin-top:7px}.confirmBtns{margin-top:22px}.confirmBtns>button.primary{margin-top:0;width:auto}.confirmBtns button{min-width:88px;min-height:40px}.empty .primary,.empty .chip{margin:16px auto}
+@media(min-width:1021px){#app{grid-template-columns:230px minmax(0,1fr)}#app.shut{grid-template-columns:1fr}#app.shut #side{display:none}}
+@media(max-width:1150px){.talk{padding:16px}.res .tr,.res .th{padding:0 9px}.res .tag{padding:2px 5px}}
+@container(max-width:535px){.tr .status,.th .status{display:none}.res .tr,.res .th{grid-template-columns:1fr 1.55fr 1fr 14px;gap:6px}.res .tr .tag{max-width:100%;overflow-wrap:anywhere;white-space:normal}}
+@media(max-width:1020px){.desk{display:none}#top{padding:0 12px}.role button,.chip,.send,.nextBox .primary,.switchLink,.confirmBtns button{min-height:44px}.role button{padding-inline:12px}.composer textarea,.field,select{font-size:16px}}
+@media(max-height:780px) and (min-width:750px){.home{padding-top:12px}.hero{height:126px;margin-bottom:8px}.art{width:41%}.tasks{margin-top:24px}.tr{min-height:51px}.composer textarea{height:49px}}
+@media(max-width:680px){.home{padding:16px 16px 30px}.hero{height:129px;min-height:0;margin-bottom:6px}.hero h1{font-size:24px;letter-spacing:-.8px;margin:7px 0}.hero p{font-size:12px;max-width:54%}.longest{display:none}.art{width:46%;bottom:27px}.date{font-size:11px}.date svg{width:13px}.composer{padding:13px 12px}.composer textarea{height:59px}.hotkey,.demoLabel{display:none}.chip{font-size:12px;padding:6px 9px;gap:5px}.tasks{margin-top:26px}.suggest{gap:7px}.tasks h2{font-size:15px}.tasks>.spread{margin-bottom:4px}.tr .status,.th .status{display:none}.tr,.th,.res .tr,.res .th{grid-template-columns:.9fr 1.36fr 1fr 12px;gap:4px;padding:0 9px;font-size:12px}.tr b{font-size:12px}.route svg{margin:0;width:12px}.tr .tag{font-size:11px;padding:2px 5px}.tr{min-height:54px}.th{min-height:36px}.det{padding:16px}.det .sub{font-size:12px}.nextBox{padding:14px}.role button{font-size:12px;padding:3px 8px}#top{padding:0 6px}#top>.flex{gap:2px}.res .filter{margin:12px 0}.filter select{font-size:16px}.talk .composer textarea{font-size:16px}.res h2{font-size:16px}.guide p{margin:10px 0}.page h1{font-size:23px}}
+@media(max-width:359px){.role button{padding:2px 6px}.hero h1{font-size:21px}.chip{padding:5px 7px}.route{gap:2px}.res .tr,.res .th,.tr,.th{padding-inline:6px}.res .tag{padding-inline:3px}.talk{padding:13px}.tag{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style></head><body>
+<div id="app"><div id="shade"></div><aside id="side"></aside><div id="work"><header class="spread" id="top"></header><main id="content"></main></div></div>
+<dialog id="modal"></dialog>
+<script>
+/*ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const glyphs={"Receipt":"<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","BellRing":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","MessageSquareText":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/><path d=\"M7 11h10\"/><path d=\"M7 15h6\"/><path d=\"M7 7h8\"/>","PanelsTopLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","PanelLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","CornerDownLeft":"<path d=\"M20 4v7a4 4 0 0 1-4 4H4\"/><path d=\"m9 10-5 5 5 5\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","PackageSearch":"<path d=\"M12 22V12\"/><path d=\"M20.27 18.27 22 20\"/><path d=\"M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/><circle cx=\"18.5\" cy=\"16.5\" r=\"2.5\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","ChartSpline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","SquarePen":"<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","PackageOpen":"<path d=\"M12 22v-9\"/><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"/><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"/><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z\"/>","ArrowLeftRight":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>","FilePenLine":"<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>","ClockAlert":"<path d=\"M12 6v6l4 2\"/><path d=\"M20 12v5\"/><path d=\"M20 21h.01\"/><path d=\"M21.25 8.2A10 10 0 1 0 16 21.16\"/>","ClipboardPenLine":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.5\"/><path d=\"M16 4h2a2 2 0 0 1 1.73 1\"/><path d=\"M8 18h1\"/><path d=\"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","PackageCheck":"<path d=\"M12 22V12\"/><path d=\"m16 17 2 2 4-4\"/><path d=\"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>"}; function icon(name,size=18){if(!glyphs[name])throw Error("icon "+name);return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`}
+let fmShipState;
+function mountShip(){
+  const root=document.getElementById('shipping');
+  const example='广州发 10 箱衣服到北京，重 200 公斤';
+  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const base={from:'广州',to:'北京',goods:'衣服',count:10,weight:200,volume:'',sender:'林女士',receiver:'陈先生',phone1:'020-00000000',phone2:'010-00000000',address1:'海珠区 · 示例仓 A 座',address2:'朝阳区 · 示例仓 B 座',expect:'2026-12-25T18:00'};
+  fmShipState??={d:{...base},mode:'ai',step:0,description:example};
+  const state=fmShipState;
+  let {d,mode,step}=state;
+  const estimate=()=>city(d.from)==='广州'&&city(d.to)==='北京'&&+d.volume>0&&+d.weight>0?Math.round(Math.max(+d.weight*2,+d.volume*400,100)*100)/100:null;
+  root.innerHTML=`<style>
+  #shipping{height:100%;min-height:0;overflow:auto;background:#fff;font-size:14px;line-height:1.55;color:#17181a;container-type:inline-size}
+  #shipping *{box-sizing:border-box}
+  #shipping .ship-wrap{max-width:1070px;margin:auto;padding:34px clamp(18px,4cqw,44px) 65px;font-size:14px;line-height:1.6}
+  #shipping .ship-line{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  #shipping .ship-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(272px,1fr);gap:28px;align-items:start;margin-top:26px}
+  #shipping h1,#shipping h2,#shipping p{margin:0;color:inherit}
+  #shipping h1{font-size:26px;letter-spacing:-.6px;font-weight:650}
+  #shipping h2{font-size:15px;display:flex;align-items:center;gap:9px;font-weight:600}
+  #shipping small,#shipping label{font-size:13px;color:#686a72;display:block}
+  #shipping small{margin-top:5px}
+  #shipping .ship-panel{padding:22px;border:1px solid #e6e8eb;border-radius:12px}
+  #shipping button{font:inherit;display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:8px 14px;min-height:38px;font-size:13px;border:1px solid #e5e5e8;background:#fff;border-radius:9px;cursor:pointer;color:#191a1c;transition:transform .15s,opacity .15s}
+  #shipping button:active{transform:scale(.97)}
+  #shipping button:hover{opacity:.77}
+  #shipping button.ink{background:#17181a;color:white;border-color:#17181a}
+  #shipping input{font:inherit;color:#191a1c;display:block;border-radius:8px;background:#fff;border:1px solid #dedee2;padding:8px 11px;font-size:14px;min-width:0;width:100%;margin-top:5px;min-height:40px}
+  #shipping :focus-visible{outline:2px solid #494a4d;outline-offset:2px}
+  #shipping .ship-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 13px;margin-top:15px}
+  #shipping .ship-wide{grid-column:1/-1}
+  #shipping hr{border:0;border-top:1px solid #ededf0;margin:23px 0}
+  #shipping .ship-tabs{display:flex;border-radius:11px;background:#f4f4f6;padding:3px}
+  #shipping .ship-tabs button{min-height:32px;background:transparent;border-color:transparent;color:#62636b;padding:5px 13px}
+  #shipping .ship-tabs button[aria-pressed=true]{color:#18181a;background:white;box-shadow:0 1px 4px #0001}
+  #shipping .ship-prompt{display:block;width:100%;border:1px solid #e6e8eb;background:#fafbfc;color:#17181a;resize:vertical;min-height:110px;border-radius:10px;margin:17px 0 12px;padding:15px;font:inherit;font-size:15px;line-height:1.8}
+  #shipping .ship-progress{display:flex;align-items:center;gap:8px;margin-top:26px;font-size:13px;color:#767980}
+  #shipping .ship-progress>i{display:block;flex:1;height:1px;background:#e6e8eb}
+  #shipping .ship-progress>span{display:flex;align-items:center;gap:7px}
+  #shipping .ship-progress em{font-style:normal;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#f0f1f3}
+  #shipping .ship-progress .ship-active{color:#17181a;font-weight:600}
+  #shipping .ship-active em{background:#17181a;color:white}
+  #shipping .ship-preview{background:#f7f8f9;padding:17px;margin:17px 0;line-height:1.8;border-radius:10px;overflow-wrap:anywhere}
+  #shipping .ship-muted{background:#fafbfc;border-radius:10px;padding:13px;margin-top:17px;color:#696d76;font-size:13px;line-height:1.9}
+  #shipping .ship-grid button:not(.ink){background:white}
+  #shipping .ship-grid .ink{color:white;background:#17181a;border-color:#17181a}
+  #shipping .ship-panel{background:#fff}
+  #shipping .ship-warn{color:#a33c2d;font-size:13px;margin:8px 0}
+  #shipping .ship-route{display:flex;gap:12px;align-items:center;margin-top:10px}
+  #shipping .ship-route svg{flex:none}
+  #shipping .ship-fees{overflow-wrap:anywhere}
+  #shipping .ship-amount{font-size:29px;font-weight:630;letter-spacing:-.7px;font-variant-numeric:tabular-nums;margin:8px 0 0}
+  #shipping .ship-fees{display:grid;gap:11px;color:#666870;font-size:13px}
+  #shipping .ship-fees b{color:#222328;font-weight:550;font-variant-numeric:tabular-nums}
+  #shipping .ship-submit{width:100%;min-height:44px;margin-top:20px}
+  #shipping .ship-rail{position:sticky;top:16px}
+  #shipping .ship-grid{animation:fmshipin .22s both}
+  @keyframes fmshipin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @container(max-width:780px){#shipping .ship-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}#shipping .ship-rail{position:static}#shipping .ship-wrap{padding-top:20px}#shipping .ship-panel{padding:17px}}
+  @container(max-width:820px){#shipping input,#shipping .ship-prompt{font-size:16px}#shipping button,#shipping input,#shipping .ship-tabs button{min-height:44px}}
+  @container(max-width:580px){#shipping .ship-fields:has(.ship-phone){grid-template-columns:1fr}#shipping .ship-progress{gap:4px;font-size:12px}#shipping .ship-progress span{gap:4px}#shipping button,#shipping .ship-tabs button,#shipping input{min-height:44px}#shipping input{font-size:16px}#shipping .ship-tabs{width:100%}#shipping .ship-tabs button{flex:1}#shipping .ship-fields{gap:12px 8px}#shipping .ship-phone{grid-column:1/-1}#shipping h1{font-size:23px}}
+  @media(prefers-reduced-motion:reduce){#shipping *{animation:none!important;transition:none!important}}
+  </style><div class="ship-wrap"></div>`;
+  const box=root.querySelector('.ship-wrap');
+  const field=(key,label,opt='',c='')=>`<label class="${c}">${label}<input name="${key}" value="${esc(d[key])}" required ${opt}></label>`;
+  const money=n=>'¥'+n.toFixed(2);
+  const city=s=>s.trim().replace(/市$/,'');
+  function update(){
+    const rail=box.querySelector('[data-fees]');
+    if(step===0){
+      rail.innerHTML=`<h2>${icon('Receipt',18)} 模拟运价</h2>
+        <div class="ship-route"><strong>广州</strong>${icon('ArrowRight',17)}<strong>北京</strong></div>
+        <small>揽收后预计 3–5 天送达</small>
+        <hr><div class="ship-fees"><div class="ship-line">按重量<b>¥2 / kg</b></div><div class="ship-line">按体积<b>¥400 / m³</b></div><div class="ship-line">最低运费<b>¥100.00</b></div></div>
+        <div class="ship-muted">三项取最高值。其他线路提交后，由业务员人工报价。</div>`;return;
+    }
+    const yes=city(d.from)==='广州'&&city(d.to)==='北京';
+    const a=Number(d.weight)*2,b=Number(d.volume)*400;
+    const ready=estimate()!==null;
+    const missing=!city(d.from)||!city(d.to);
+    const line=(key,val)=>`<div class="ship-line"><span>${key}</span><b>${val}</b></div>`;
+    box.querySelector('[data-fees]').innerHTML=`<h2>${icon('Receipt',18)} 运费估算</h2>
+    <div class="ship-amount">${ready?money(estimate()):missing||yes?'待估算':'需人工报价'}</div>
+    <small>${ready?'参考运费 · 预计揽收后 3–5 天送达':missing?'请先填写起止城市':yes?'补齐重量与体积后自动计算':'这条线路暂无模拟运价，仍可提交'}</small>
+    <hr>
+    <div class="ship-line" style="gap:6px;justify-content:flex-start;font-size:16px;font-weight:600;overflow-wrap:anywhere">${esc(d.from)} ${icon('ArrowRight',17)} ${esc(d.to)}</div>
+    <div class="ship-fees" style="margin-top:19px">
+      ${yes?line('重量价 · ¥2/kg',a>0?money(a):'待填写')+line('体积价 · ¥400/m³',b>0?money(b):'待填写')+line('最低运费','¥100.00'):''}
+    </div><hr><small>${yes?'三项取最高值。':''}审核后请确认正式运费及约定送达时间。</small>`;
+  }
+  const pair=(k,i)=>`<h2>${icon('MapPin',17)}${i===1?'发货信息':'收货信息'}</h2><div class="ship-fields">${field(k,'模拟联系人','pattern=".*\\S.*"')}${field('phone'+i,'模拟电话','inputmode="tel" pattern="[0-9\\-]{7,16}"','ship-phone')}${field('address'+i,'模拟地址','','ship-wide')}</div>`;
+  function draw(){
+    root.scrollTop=0;
+    Object.assign(state,{d,mode,step});
+    box.innerHTML=`<div class="ship-line"><div><h1>我要发货</h1><small>模拟演示，请勿填写真实个人信息</small></div>
+    <div class="ship-tabs"><button data-act="ai" aria-pressed="${mode==='ai'}">${icon('Sparkles',15)} 智能录单</button><button data-act="manual" aria-pressed="${mode==='manual'}">手动填写</button></div></div>
+    <div class="ship-progress">${['描述货物','补齐信息','核对提交'].map((name,i)=>`<span class="${i<=step?'ship-active':''}"><em>${i<step?icon('Check',13):i+1}</em>${name}</span>`).join('<i></i>')}</div>
+    <form autocomplete="off" class="ship-grid"><div class="ship-panel">
+      ${step<2?`<h2>${icon('Sparkles',17)} ${step===0?'一句话描述发货需求':'核对识别结果'}</h2>
+      ${step===0?`<textarea class="ship-prompt" maxlength="160" aria-label="模拟发货描述" required>${esc(state.description)}</textarea>
+      <div class="ship-line"><button type="button" data-act="restore">${icon('RotateCcw',14)} 恢复示例</button><button class="ink" data-act="sample">${state.description===example?'使用示例':'识别发货信息'} ${icon('ArrowRight',16)}</button></div>
+      <div class="ship-warn" role="alert" hidden></div>
+      <div class="ship-muted">可修改示例中的城市、件数、货物名称和重量，也可以补上体积，如“1.5 方”。本地仅模拟识别该句式。</div>`:
+      `<div class="ship-preview">${esc(d.from)} ${icon('ArrowRight',15)} ${esc(d.to)}<br>${esc(d.goods)} · ${d.count} 件 · ${d.weight} 千克</div><p>请确认这批货物的总体积</p><div class="ship-fields">${field('volume','总体积（立方米）','type="number" step="any" min="0.001" placeholder="例如 1.5"','ship-wide')}</div><div class="ship-line" style="margin-top:14px"><button type="button" data-act="fill">填入 1.5 方</button><button class="ink">核对发货信息 ${icon('ArrowRight',16)}</button></div>`}`:
+      `<h2>${icon('Package',18)} 货物与线路</h2>
+      <small>核对模拟资料，时间以北京时间 2026 年 12 月 20 日 12 时为准</small>
+      <div class="ship-fields">${field('from','发货城市')}${field('to','收货城市')}${field('goods','货物名称')}${field('count','件数','type="number" min="1"')}${field('weight','总重量（千克）','type="number" step="any" min="0.001"')}${field('volume','总体积（立方米）','type="number" step="any" min="0.001"')}${field('expect','期望送达时间','type="datetime-local" min="2026-12-20T12:01"','ship-wide')}</div><hr>
+      ${pair('sender',1)}<hr>${pair('receiver',2)}`}
+    </div><div class="ship-panel ship-rail"><div data-fees aria-live="polite"></div>
+    ${step===2?`<button class="ink ship-submit">确认提交模拟订单 ${icon('ArrowRight',16)}</button>`:''}</div></form>`;
+    update();
+  }
+  root.onclick=e=>{
+    const btn=e.target.closest('[data-act]'); if(!btn)return;
+    const act=btn.dataset.act;
+    if(act==='fill'){
+      d.volume='1.5';box.querySelector('[name=volume]').value='1.5';update();return;
+    }
+    if(act==='sample')return;
+    if(act==='restore'){state.description=example;draw();return}
+    if(act==='manual'){mode='manual';step=2;}
+    else if(act==='ai'){mode='ai';step=0;}
+    else return;
+    draw();
+  };
+  root.oninput=e=>{
+    const el=e.target;
+    if(el.classList.contains('ship-prompt')){
+      state.description=el.value;
+      box.querySelector('[data-act=sample]').innerHTML=(state.description===example?'使用示例':'识别发货信息')+' '+icon('ArrowRight',16);
+      box.querySelector('.ship-warn').hidden=true;
+      return;
+    }
+    if(!el.name)return;
+    d[el.name]=el.value;
+    el.setCustomValidity(el.value&&!el.value.trim()?'请输入有效内容':'');
+    update();
+  };
+  root.onsubmit=e=>{
+    e.preventDefault();
+    if(step===0){
+      const parts=state.description.replace(/\s/g,'').match(/^([\u4e00-\u9fff]{2,8})发(\d+)(?:箱|件)([\u4e00-\u9fff]{1,14})到([\u4e00-\u9fff]{2,8})[，,]?重(\d+(?:\.\d+)?)(公斤|千克|kg|吨)(?:[，,]?(?:体积)?(\d+(?:\.\d+)?)(?:方|立方米|m³))?[。.]?$/i);
+      if(!parts||!(+parts[2]>0&&+parts[5]>0)||parts[7]&&!(+parts[7]>0)){
+        const hint=box.querySelector('.ship-warn');hint.textContent='未能识别，请按示例句式填写或切换手动填写。';hint.hidden=false;return;
+      }
+      Object.assign(d,{from:parts[1],count:+parts[2],goods:parts[3],to:parts[4],weight:+parts[5]*(parts[6]==='吨'?1000:1),volume:parts[7]===undefined?'':+parts[7]});
+      step=1;draw();return;
+    }
+    if(step===1){step=2;draw();return;}
+    if(step===2){
+      const record={...d,from:city(d.from),to:city(d.to),weight:+d.weight,volume:+d.volume,count:+d.count,estimate:estimate()};
+      e.target.querySelector('.ship-submit').disabled=true;
+      fmShipState=undefined;
+      submitDemoShipment(record);
+    }
+  };
+  draw();
+}
+
+const $=s=>document.getElementById(s),main=$('content'),dlg=$('modal'),I=icon;
+const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const refs=[
+['Linear · 筛选器','自然语言转成可见、可修改的筛选条件','https://linear.app/docs/filters'],
+['assistant-ui · Artifacts','对话与独立工作区的分工','https://www.assistant-ui.com/examples/artifacts'],
+['assistant-ui · 表单助手','先预填，再由用户核对','https://www.assistant-ui.com/examples/form-demo'],
+['德邦 · 移动运费试算','寄收城市、总重量与总体积的层级','https://www.deppon.com/depponmobile/query/price1'],
+['shadcn/ui · 任务列表','紧凑表格、筛选与状态','https://ui.shadcn.com/examples/tasks'],
+['shadcn/ui · 数据看板','指标、趋势与数据明细','https://ui.shadcn.com/examples/dashboard'],
+['Beautiful UI','AI 工作台的输入与导航细节','https://www.beautifului.dev/'],
+['Transitions.dev','观察面板进入和退出时的衔接','https://transitions.dev/']];
+const orders=[['广州','上海',26,'运输中','昆山中转场','12 月 19 日 08:20'],['深圳','上海',24,'派送中','浦东配送中心','12 月 20 日 08:35'],['厦门','上海',3,'运输中','嘉兴分拨站','12 月 20 日 06:18'],['杭州','北京',30,'运输中','廊坊中转场','12 月 19 日 16:40'],['宁波','上海',0,'已签收','上海收货点','12 月 19 日 07:55']].map(([from,to,h,state,place,at],n)=>({id:'FM00'+(n+1),from,to,h,state,place,at,note:''}));
+
+function btn(a,label,ic='',cls='ghost'){return `<button type="button" data-do="${a}" class="${cls}">${ic?I(ic,16):''}${label}</button>`}
+const tool=(a,ic,title)=>`<button type="button" data-do="${a}" title="${title}" aria-label="${title}" class="ico">${I(ic,18)}</button>`;
+function suggest(a,l,ic){return btn('ask:'+a,l,ic,'chip')}
+
+function scene(){
+ const point=(x,y,z)=>[192+(x-y)*1.44,27+(x+y)*.49-z*1.13], pts=arr=>arr.map(a=>point(...a).join(',')).join(' ');
+ let art='';
+ function poly(a,fill,stroke='#949ba5',w=.7){art+=`<polygon points="${pts(a)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`}
+ function line(a,col='#b7bdc6',w=.7,dash=''){art+=`<polyline points="${pts(a)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}"/>`}
+ const slab=(x,y,z,l,d,c,w=0)=>poly([[x,y,z],[x+l,y,z],[x+l,y+d,z],[x,y+d,z]],c,'#959ca6',w);
+ function block(x,y,z,l,d,h,a='#fff',b='#f0f2f4',c='#dfe3e8',w=.7){
+ poly([[x,y+d,z],[x+l,y+d,z],[x+l,y+d,z+h],[x,y+d,z+h]],b,'#8c95a1',w);
+ poly([[x+l,y,z],[x+l,y+d,z],[x+l,y+d,z+h],[x+l,y,z+h]],c,'#8c95a1',w);
+ slab(x,y,z+h,l,d,a,w)}
+ const wheel=(x,y,z)=>{let [u,v]=point(x,y,z);art+=`<g transform="translate(${u} ${v}) skewY(18)"><ellipse rx="4.5" ry="5.6" fill="#414955"/><ellipse rx="2.3" ry="3" fill="#c4cad1"/><ellipse rx="1.1" ry="1.5" fill="white"/></g>`};
+ function truck(x,y){
+ slab(x-2,y-2,0,50,20,'#cfd4da');
+ block(x,y,3,45,14,2,'#68717d','#59606a','#414957');
+ block(x,y,5,30,14,17,'white','#f8f9fb','#dce1e7');
+ for(let i=1;i<10;i++)line([[x+3*i,y+14,6],[x+3*i,y+14,21]],'#dadee4',.65);
+ block(x+31,y,5,12,14,12,'#fdfefe','#c8cfd7','#a6afbd');
+ block(x+32,y,10,11.15,14.15,5,'#6b7380','#707b89','#414957',0);
+ block(x+42,y,5,4,14,4,'white','#eff1f4','#cdd3da');block(x+43,y,4,4,14,1.6,'#697380','#697380','#59606a',0)
+ wheel(x+6,y+14,4);wheel(x+25,y+14,4);wheel(x+38,y+14,4);
+ let [u,v]=point(x+11,y+14,19);art+=`<g transform="translate(${u} ${v}) skewY(18)" color="#434b57">${I('Layers',12)}</g>`;
+ }
+ for(let i=-60;i<=150;i+=14){line([[i,-40,0],[i,160,0]],'#e7eaee',.5);line([[-60,i,0],[160,i,0]],'#e7eaee',.5)}
+ slab(6,-3,0,94,103,'#f4f6f8');slab(2,71,0,122,20,'#e2e6eb');line([[1,81,0],[132,81,0]],'white',1.4,'6 4')
+ line([[-9,111,1],[-9,57,1],[15,57,1]],'#818b97',1.1,'3 4')
+ line([[94,78,1],[120,78,1],[120,37,1],[120,16,1]],'#687482',1.3,'3 4')
+ block(13,7,0,69,40,29);block(12,6,29,71,42,2)
+ for(let i=15;i<80;i+=4)line([[i,7,31.1],[i,47,31.1]],'#cbd0d7',.6)
+ for(let j of [15,31])for(let i of [24,43,62])block(i,j,31,11,5,1.3,'#dee3e9','#c9d0d7','#a8b0bc',.55)
+ for(let i of [18,34,50,66]){
+ block(i,47,0,11,1,16,'#e1e4e9','#717b87','#b0b8c4',.6);
+ for(let j=2;j<16;j+=2)line([[i,48,j],[i+11,48,j]],'#aab3bd',.5)
+ line([[i,47,22],[i+11,47,22]],'#8a94a1',2)
+ line([[i-2,49,0],[i-2,68,0],[i+13,68,0],[i+13,49,0]],'#c8ced6',.8)}
+ block(14,47,17,67,5,1,'#fff','#afb8c3','#bdc4cd');
+ block(82,16,0,16,31,19);
+ for(let i of [6,13]){block(82,16,i,16.2,31.1,3.6,'#f1f2f3','#969fac','#77818e',0);for(let j=18;j<47;j+=5)line([[98.3,j,i],[98.3,j,i+4]],'#fff',.9)}
+ block(85,21,19,8,7,2);
+ for(let [x,y,z] of [[14,52,0],[22,52,0],[14,60,0],[14,52,8],[68,58,0],[76,58,0]]){block(x,y,z,7,7,8,'#fff','#e8ebef','#cbd1d8');line([[x+3.5,y,z+8],[x+3.5,y+7,z+8],[x+3.5,y+7,z+5]],'#8f98a3',1.7)}
+ truck(32,73);
+ for(let [x,y] of [[-9,111],[120,16]]){let [u,v]=point(x,y,0);art+=`<ellipse cx="${u}" cy="${v}" rx="7" ry="2.9" fill="#bfc6ce"/><g transform="translate(${u-12} ${v-25})" color="#343c48">${I('MapPin',24).replace('fill="none"','fill="white"')}</g>`}
+ return `<div class="art" aria-hidden="true"><svg viewBox="0 0 396 144" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="fade"><stop offset="55%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient><mask id="mask"><rect width="396" height="160" fill="url(#fade)"/></mask></defs><g mask="url(#mask)">${art.slice(0,art.indexOf('<polygon'))}</g>${art.slice(art.indexOf('<polygon'))}</svg></div>`
+}
+
+const reset=()=>({city:'',limit:-1,id:'',status:''});
+const titles={home:'AI 工作台',chat:'智能查单',orders:'订单管理',alerts:'异常跟进',metrics:'经营分析',ship:'我要发货',mine:'我的订单'};
+let page='home',filter=reset(),listFilter=reset(),thread=[],tableUp=false,selected='',viewingClient=false;
+const customer=()=>page==='ship'||page==='mine', own=()=>orders.filter(o=>o.mine), active=()=>page==='chat'?filter:listFilter;
+const rows=f=>orders.filter(o=>(!f.city||o.to===f.city)&&(!f.status||f.status===o.state||(f.status==='待处理'&&o.h&&!o.note)||(f.status==='处理中'&&o.h&&o.note))&&o.h>f.limit&&o.id.includes(f.id.toUpperCase()));
+const selectedOrder=()=>orders.find(o=>o.id===selected);
+function shell(){
+ const c=customer(),n=orders.filter(x=>x.h&&!x.note).length;
+ const nav=(v,i,count=0)=>btn('go:'+v,titles[v]+(count?'<span class="counter">'+count+'</span>':''),i,'navbtn '+(v===page?'on':''));
+ const company=nav('home','Sparkles')+nav('orders','Package',own().filter(x=>x.state==='待审核').length)+nav('alerts','BellRing',n)+nav('metrics','ChartNoAxesCombined');
+ $('side').innerHTML=`<div class="logo"><i>${I('Layers',21)}</i>FlowMind <small>智流</small></div>
+ <div class="navlabel">${c?'客户服务':'企业工作区'}</div>
+ ${c?nav('ship','Send')+nav('mine','Package',own().filter(x=>x.state==='待确认报价').length):company}
+ ${!c&&thread.length?'<div class="navlabel">最近对话</div>'+btn('go:chat','<span class="ellipsis">'+escapeHTML(thread[0].txt)+'</span>','MessageSquareText','navbtn '+(page==='chat'?'on':'')):''}
+ <div class="foot">${btn('ref','设计参考','PanelsTopLeft','navbtn')+btn('reset','重置演示','RotateCcw','navbtn')}<div class="identity"><div class="av">${c?'林':'陈'}</div><div><b>${c?'林女士':'陈一帆'}</b><div class="sml">${c?'客户':'业务经理'}</div></div>${tool('guide','CircleHelp','演示指南')}</div></div>`;
+ $('top').innerHTML=`<div class="flex"><span class="mob">${tool('menu','Menu','导航')}</span><span class="desk">${tool('side','PanelLeft','切换侧栏')}</span><span class="sub mobilehide">${c?'客户服务':'企业工作区'}</span><span class="mobilehide sub">${I('ChevronRight',14)}</span><b>${titles[page]}</b></div><div class="flex"><span class="demoLabel">原型演示</span><div class="tabs role">${btn('enterprise','企业端','',c?'':'on')+btn('customer','客户端','',c?'on':'')}</div>${tool('guide','CircleHelp','演示指南')}</div>`
+}
+function compose(home){
+ return `<form class="composer" id="ask"><textarea id="prompt" aria-label="输入订单查询" maxlength="200" placeholder="${home?'查一下发往上海、逾期未签收的订单':'继续追问或更改条件'}"></textarea><div class="spread"><div class="flex inputTools">${I('Database',15)}订单数据 <span>·</span> ${orders.length} 笔模拟订单</div><div class="flex"><small class="hotkey">${I('CornerDownLeft',13)} 发送</small><button class="send" aria-label="发送查询" title="发送查询">${I('ArrowUp',20)}</button></div></div></form>`
+}
+function list(items){
+ if(!items.length)return `<div class="empty">${I('PackageSearch',30)}<p>没有符合条件的订单</p>${btn('clear','清除筛选','RotateCcw','chip')}</div>`;
+ let alerts=page==='alerts';
+ return `<div class="table"><div class="th"><span>订单号</span><span>运输线路</span><span class="status">当前状态</span><span>${alerts?'跟进状态':page==='home'?'逾期时长':'时效 / 运费'}</span><span></span></div>${items.map(o=>`<button data-do="detail:${o.id}" class="tr"><b>${o.id}</b><span class="route">${escapeHTML(o.from)}${I('ArrowRight',14)}${escapeHTML(o.to)}</span><span class="flex status">${I(o.mine&&!o.dispatched?'FileText':o.state==='已签收'?'CircleCheck':'Truck',15)}${o.state}</span><span class="tag ${o.h&&!o.note?'alert':''}">${alerts?(o.note?'处理中':'待处理'):o.h?o.h+' 小时':o.mine?(o.quote?'¥'+o.quote.amount:'待报价'):'准时签收'}</span><span class="chev">${I('ChevronRight',15)}</span></button>`).join('')}</div>`
+}
+function home(){
+const todo=orders.filter(o=>o.h&&!o.note).sort((a,b)=>b.h-a.h),pending=own().filter(o=>['待派单','待审核'].includes(o.state));
+return `<section class="home intro"><div class="hero"><div class="kicker date">${I('CalendarDays',15)} 12 月 20 日　星期日</div><h1>中午好，陈一帆</h1><p>${todo.length?'有 <b>'+todo.length+'</b> 笔逾期订单待跟进<span class="longest">，最长逾期 <b>'+todo[0].h+'</b> 小时</span>':'逾期订单均已跟进，可在异常页查看进展'}</p>${scene()}</div>${compose(true)}<div class="suggest">${suggest('查发往上海的逾期订单','上海逾期订单','MapPin')+suggest('查逾期超过一天的订单','逾期超过一天','Clock3')+btn('go:metrics','查看线路时效','ChartSpline','chip')}</div>
+ ${pending.length?`<div class="tasks"><div class="spread"><h2>新业务待办 <span class="count">${pending.length}</span></h2>${btn('go:orders','订单管理','ArrowUpRight','action')}</div>${list(pending)}</div>`:''}
+ <section class="tasks"><div class="spread"><h2 class="flex">待我跟进<span class="counter">${todo.length}</span></h2>${btn('go:alerts','全部异常 '+I('ArrowUpRight',15),'','action')}</div>${todo.length?list(todo):'<p class="notice">当前没有待跟进的订单。</p>'}</section></section>`}
+function filters(f){
+ const choice=(key,label,data)=>`<select aria-label="${label}" data-filter="${key}">${data.map(([v,t])=>`<option value="${escapeHTML(v)}" ${v===f[key]?'selected':''}>${escapeHTML(t)}</option>`).join('')}</select>`;
+ const opts=Array.from(new Set(orders.map(x=>x.to))).map(x=>[x,'发往'+x]);
+ return `<div class="filter">${choice('city','目的地',[['','全部目的地'],...opts])}${choice('limit','逾期条件',page==='alerts'?[[0,'全部逾期'],[24,'逾期 > 24 小时']]:[[-1,'全部时效'],[0,'逾期未签收'],[24,'逾期 > 24 小时']])}${choice('status','订单状态',[['','全部状态'],...(page==='alerts'?['待处理','处理中']:Array.from(new Set(orders.map(o=>o.state)))).map(x=>[x,x])])}${f.id?btn('noid',escapeHTML(f.id)+' ×','','chip'):''}${btn('clear','重置','','action')}</div>`}
+function result(){
+ const d=rows(filter);
+ return `<div class="spread"><span class="mob">${btn('hide','对话','ArrowLeft','action')}</span><h2>订单结果 <span class="count">${d.length} 笔</span></h2>${tool('full','Maximize2','进入订单管理')}</div>
+ <p class="sub">12 月 20 日 12:00 · 模拟数据</p>${filters(filter)}${list(d)}
+ <div class="footnote">${I('ListFilter',15)} 调整筛选后，追问将沿用新条件</div>`}
+function condition(f){
+ return [f.city?'发往'+f.city:'',f.limit===24?'逾期超过 24 小时':f.limit===0?'逾期未签收':'',f.id,f.status].filter(Boolean).join(' · ')||'全部订单'
+}
+function chat(){
+ return `<div class="split ${tableUp?'tableUp':''}"><section class="talk"><div class="spread"><h3 class="flex">${I('Sparkles',17)} 智流助手</h3>${btn('new','新对话','SquarePen','action')}</div><div class="messages" id="log" aria-live="polite">${thread.map(m=>`<div class="msg ${m.bot?'bot':'me'}">${m.bot?'<span class="spark">'+I('Layers',16)+'</span>':''}<span>${escapeHTML(m.txt)}${m.filters?'<span class="cond">'+escapeHTML(m.filters)+'</span>':''}</span></div>`).join('')}</div><div class="mob">${btn('show','查看结果 · '+rows(filter).length+' 笔','ListFilter','ghost')}</div><div class="suggest" style="margin:10px 0 0">${filter.limit===24?suggest('只看逾期的','全部逾期','Clock3'):suggest('只看超过一天的','只看超过一天的','Clock3')}${filter.city==='北京'?suggest('改看上海','改看上海','MapPin'):suggest('改看北京','改看北京','MapPin')}</div>${compose(false)}</section><section class="res">${selected?detail():result()}</section></div>`
+}
+function ask(txt){
+ if(!txt.trim()&&page==='chat')return $('prompt').focus();txt=txt.trim()||'查发往上海的逾期订单';
+ if(page!=='chat'){filter=reset();thread=[]}
+ let f={...filter},reply='',valid=true;
+ if(/取消|签收这|删除|派单给|提交|修改订单/.test(txt)){valid=false;reply='演示助手只支持查单。请在订单详情核对并确认业务操作。'}
+ else if(/清空|清除|全部订单|重置/.test(txt))f=reset();
+ else if(/^FM\d{3}$/i.test(txt)||/单号.*FM\d{3}/i.test(txt))f={...reset(),id:txt.match(/FM\d{3}/i)[0].toUpperCase()};
+ else {
+ const cities=[...new Set(orders.map(o=>o.to))].filter(c=>txt.includes(c));
+ const status=orders.map(o=>o.state).find(s=>txt.includes(s));
+ const limit=/超过一天|超过\s*1天|超过\s*24\s*小时/.test(txt)?24:/逾期/.test(txt)?0:null;
+ if(cities.length>1||/不是|不要|以内|小于|未逾期|昨天|上个月|早于|晚于|不超过|[0-9]+\s*天前|[2-9]天/.test(txt)||(/超过/.test(txt)&&limit!==24)||(!cities.length&&(limit===null&&!status||/发往|到达/.test(txt)))){
+ valid=false;reply='这条指令暂时无法识别。试试“查上海逾期订单”“改看北京”或直接输入单号。筛选未更新。'}
+ else{if(cities.length)f.city=cities[0];if(status)f.status=status;if(limit!==null)f.limit=limit}
+ }
+ if(valid){filter=f;let d=rows(f);reply=`找到 ${d.length} 笔订单。`+(d.length===1?`${d[0].id} 当前${d[0].h?'逾期 '+d[0].h+' 小时':d[0].state}。`:d.length?'选择一笔订单即可查看详情。':'可以调整筛选条件。')}
+ thread.push({txt},{bot:true,txt:reply,filters:valid?condition(f):''});page='chat';tableUp=valid;selected='';render()
+}
+function management(){
+ const f=listFilter;return `<section class="page intro"><div class="title"><h1>${titles[page]}</h1><p class="sub">12 月 20 日 12:00 · ${page==='orders'?'按单号、线路、时效与状态筛选':'已登记跟进的订单仍保留逾期记录'}</p></div><div class="spread wrap"><form id="search" class="flex"><input class="field" id="q" placeholder="输入单号，如 FM001" aria-label="查询单号" value="${escapeHTML(f.id)}"><button class="primary">查询</button></form><span class="sub">共 ${rows(f).length} 笔</span></div>${filters(f)}${list(rows(f))}</section>`}
+
+const E=escapeHTML, money=n=>'¥'+Number(n).toFixed(2), fmtDate=t=>t.slice(5,10).replace('-',' 月 ')+' 日 '+t.slice(11,16);
+function submitDemoShipment(d){
+ const id='FM'+String(orders.length+1).padStart(3,'0');
+ orders.unshift({id,from:d.from,to:d.to,h:0,state:'待审核',note:'',mine:true,d:{...d},quotes:[]});
+ page='mine';selected=id;render()
+}
+function myOrders(){
+ let data=own();return `<section class="page intro"><div class="spread title"><h1>我的订单</h1>${btn('go:ship','我要发货','Plus','primary')}</div>
+ ${data.length?list(data):`<div class="empty">${I('PackageOpen',46)}<h2>暂时没有订单</h2><p>提交发货需求后，在这里查看正式报价和运输进度。</p>${btn('go:ship','体验发货','Send','primary')}</div>`}</section>`
+}
+function info(pairs){return pairs.map(([k,v])=>`<div class="kv"><span class="sub">${E(k)}</span><span>${E(v)}</span></div>`).join('')}
+function detail(){
+ const o=selectedOrder(),c=customer();
+ const due=o.h?'12 月 '+(o.h>12?'19':'20')+' 日 '+String((36-o.h)%24).padStart(2,'0')+':00':'12 月 19 日 08:00';
+ 
+ const back=btn('back','返回'+(page==='chat'?'查询结果':titles[page]),'ArrowLeft','back flex');
+ const label=o.mine?o.state:o.h?'逾期 '+o.h+' 小时':'准时签收';
+ let inner=`<div class="spread"><h2 class="flex">${I('Package',21)} ${o.id}</h2><span class="tag ${o.h?'alert':''}">${label}</span></div>
+ <section class="routebox"><div><small>发货地</small><h2>${E(o.from)}</h2></div><span class="journey">${I('Truck',21)}</span><div><small>收货地</small><h2>${E(o.to)}</h2></div></section>`;
+ if(o.mine){
+ let d=o.d,q=o.quote;
+ const next={'待审核':c?'已提交发货需求，请等待企业审核。':'请核对货物与线路，向客户发出正式报价。','待确认报价':c?'请核对正式运费与约定送达时间。':'等待客户确认。发出新版后旧报价自动失效。','待派单':c?'报价已确认，等待企业委托承运商。':'客户已确认报价，可以派单。','待揽收':'运输委托已生效，等待承运商揽收。'}[o.state];
+ const validRoute=d.from.replace(/市$/,'')==='广州'&&d.to.replace(/市$/,'')==='北京';
+ const switcher=btn('swap',c?'切换至企业端查看':'切换至客户端查看','ArrowLeftRight','switchLink flex');
+ inner+=`<div class="nextBox"><h3>${o.state==='待审核'&&c?'订单已提交':'当前进度'}</h3><p>${next}</p>
+ ${c&&o.state==='待确认报价'?`<div class="mQuote"><b>${money(q.amount)}</b><p>报价 V${q.v} · 约定 ${fmtDate(q.date)} 送达</p>${d.expect!==q.date?'<p class="red">与期望送达时间不同</p>':''}<p>报价说明　${E(q.reason)}</p></div><div class="flex wrap">${btn('accept','接受报价','Check','primary')+btn('decline','拒绝报价','','ghost')}</div>`:''}
+ ${!c&&['待审核','待确认报价'].includes(o.state)?(validRoute?btn('quote',q?'发布新版报价':'审核并报价','FilePenLine','primary'):'<p class="red">当前样例仅配置广州至北京的承运商，其他线路待补充运力。</p>'):''}
+ ${!c&&o.state==='待派单'?btn('dispatch','安排派单','Truck','primary'):''}
+ ${switcher}</div>
+ <h3 class="groupTitle">委托信息</h3>${info([['货物',d.goods+' · '+d.count+' 件'],['重量与体积',d.weight+' kg / '+d.volume+' m³'],['期望送达',fmtDate(d.expect)],['参考运费',d.estimate==null?'需人工报价':money(d.estimate)],['发货人',d.sender+' · '+d.phone1],['发货地址',d.address1],['收货人',d.receiver+' · '+d.phone2],['收货地址',d.address2]])}`;
+ if(o.dispatched){inner+=`<h3 class="groupTitle">承运信息</h3>${info([['承运商',o.dispatched.carrier],['运输状态','待揽收'],...(!c?[['预计承运成本',money(o.dispatched.cost)],['接单凭据',o.dispatched.proof]]:[])])}`}
+ if(o.quotes.length)inner+=`<h3 class="groupTitle">报价历史</h3>${[...o.quotes].reverse().map(v=>`<div class="qt"><div class="spread"><b>V${v.v} · ${money(v.amount)}</b><span class="tag">${E(v.result)}</span></div><p>约定 ${fmtDate(v.date)} 送达 · ${E(v.reason)}</p>${v.why?'<p>拒绝原因　'+E(v.why)+'</p>':''}</div>`).join('')}`;
+ }else{
+ inner+=`${info([['运输状态',o.state],['约定送达',due]])}${o.h?`<section class="nextBox"><div class="spread"><h3 class="flex">${I('ClockAlert',18)} 逾期未签收</h3><span class="tag">${o.note?'处理中':'待处理'}</span></div><p>已超过约定送达时间 ${o.h} 小时，尚未登记签收。</p>${o.note?'<p class="notetxt">跟进记录 · '+E(o.note)+'</p>':''}${btn('follow',o.note?'更新跟进':'开始跟进','ClipboardPenLine','primary')}</section>`:''}
+ <h3 class="groupTitle">运输轨迹</h3><div class="track">${[[o.place+' · '+o.state,o.at],[o.from+'分拨中心 · 已发车','12 月 18 日 11:40'],[o.from+'仓 · 已揽收','12 月 18 日 09:15']].map(s=>`<div class="step"><div><b>${s[0]}</b><p class="sub">${s[1]}</p></div></div>`).join('')}</div>`
+ }
+ return `<article class="det intro">${back}${inner}</article>`
+}
+function formModal(title,fields,submit){
+ modal(title,`<form id="commit"><div class="notice">${E(selected)} · ${E(selectedOrder().from)} → ${E(selectedOrder().to)} · 模拟操作</div>${fields}<div class="spread confirmBtns">${btn('close','返回','','ghost')}<button class="primary">${submit}</button></div></form>`);
+}
+function openAction(kind){
+ const o=selectedOrder(),q=o.quote,d=o.d;
+ const input=(name,label,def,type='text',params='')=>`<label class="fLabel">${label}<input class="field" name="${name}" required value="${E(def)}" type="${type}" ${params}></label>`;
+ if(kind==='quote')formModal('正式报价 · V'+(o.quotes.length+1),input('amount','正式运费（元）',q?q.amount:d.estimate==null?650:d.estimate,'number','min="0.01" step="0.01"')+input('date','约定送达时间',q?q.date:d.expect,'datetime-local','min="2026-12-20T12:01"')+input('reason','对客报价说明','已核实线路与承运能力')+'<p class="sub">发出后需客户确认。此订单的旧报价将失效。</p>','确认发出报价');
+ if(kind==='accept')formModal('确认接受 V'+q.v,info([['正式运费',money(q.amount)],['约定送达',fmtDate(q.date)]])+'<p class="sub">确认后将锁定本次运费及送达约定。</p>','确认接受');
+ if(kind==='decline')formModal('拒绝报价',input('why','请说明拒绝原因','希望调整送达时间'),'确认拒绝');
+ if(kind==='dispatch')formModal('委托承运商','<label class="fLabel">承运商<select class="field" name="carrier"><option>安驰物流（模拟）</option><option>远达快运（模拟）</option></select></label>'+input('cost','预计承运成本（元）',470,'number','min="0" step="0.01"')+input('proof','接单凭据','模拟电话确认 · 12:00 · '+o.id)+'<p class="sub">派单后开始运输跟踪，客户看到待揽收状态。</p>','确认派单');
+ if(kind==='follow')formModal('登记跟进',`<label class="fLabel">内部跟进记录<textarea required class="field" name="note" rows="3" maxlength="160">${E(o.note||'已联系承运商核实进度，等待回复。')}</textarea></label><p class="sub">登记后转为处理中，逾期提醒仍保留。</p>`,'确认记录');
+ $('commit').dataset.kind=kind;
+}
+function commit(form){
+ let o=selectedOrder(),data=Object.fromEntries(new FormData(form)),k=form.dataset.kind;
+ for(let el of form.elements)if(el.name&&!el.value.trim()){el.setCustomValidity('请补充有效信息');el.oninput=()=>el.setCustomValidity('');el.reportValidity();return}
+ if(k==='quote'&&!customer()&&['待审核','待确认报价'].includes(o.state)){if(o.quote)o.quote.result='已失效';o.quote={...data,v:o.quotes.length+1,result:'待确认'};o.quotes.push(o.quote);o.state='待确认报价'}
+ if(k==='accept'&&customer()&&o.state==='待确认报价'){o.quote.result='已接受';o.state='待派单'}
+ if(k==='decline'&&customer()&&o.state==='待确认报价'){o.quote.why=data.why;o.quote.result='已拒绝';o.quote=null;o.state='待审核'}
+ if(k==='dispatch'&&!customer()&&o.state==='待派单'){o.dispatched=data;o.state='待揽收'}
+ if(k==='follow'&&!customer()&&o.h)o.note=data.note.trim();
+ dlg.close();render()
+}
+
+function mountMetrics(){
+  const root=document.getElementById('metrics');
+  const routes=[{id:'A',from:'深圳',to:'上海',n:300,k:12},{id:'B',from:'广州',to:'北京',n:100,k:8}];
+  const pct=r=>(100*r.k/r.n).toFixed(2)+'%';
+  const pad=n=>String(n).padStart(2,'0');
+  let rate=true;
+  root.innerHTML=`<style>
+#metrics{height:100%;overflow:auto;container-type:inline-size;background:white;color:#17181a}
+#metrics article{max-width:1070px;margin:auto;padding:38px clamp(16px,4cqw,44px) 60px;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}
+#metrics h1,#metrics h2,#metrics p{margin:0}
+#metrics h1{font-size:26px;letter-spacing:-.6px}
+#metrics h2{font-size:16px}
+#metrics p{font-size:14px;line-height:1.8;margin:8px 0}
+#metrics small{font-size:13px;color:#686e76;display:block;line-height:1.6}
+#metrics button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;cursor:pointer;color:inherit;border-radius:8px;min-height:44px;padding:0 12px;font:inherit;font-size:13px;transition:opacity .14s,transform .14s}
+#metrics button:active{transform:scale(.98)}
+#metrics button:hover{opacity:.75}
+#metrics button:focus-visible{outline:2px solid #333;outline-offset:2px}
+#metrics .m-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#metrics .m-dark{color:white;background:#17181a;padding:0 16px}
+#metrics .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 16px}
+#metrics .m-box{border:1px solid #e6e8eb;border-radius:12px;background:white;padding:22px}
+#metrics strong{display:block;font-size:30px;line-height:1.5;letter-spacing:-.7px;margin:9px 0 6px;font-weight:600}
+#metrics .m-risk{color:#b74439}
+#metrics .m-toggle{border-radius:10px;background:#f5f6f7;display:flex;padding:3px}
+#metrics .m-toggle button{color:#666b72;min-height:34px}
+#metrics .m-toggle button[aria-pressed=true]{background:#fff;color:#17181a;box-shadow:0 1px 4px #0001}
+#metrics .m-route{display:block;width:100%;text-align:left;padding:16px 4px;margin-top:10px;font-size:15px}
+#metrics .m-route:hover{background:#fafafa}
+#metrics .m-track{display:block;margin:12px 0 8px;background:repeating-linear-gradient(to right,#f1f2f4 0, #f1f2f4 calc(20% - 1px),#fff calc(20% - 1px),#fff 20%);border-radius:4px;height:12px}
+#metrics .m-track i{display:block;height:100%;background:#272b30;border-radius:4px;transform-origin:left;animation:fm2bar .28s ease-out}
+#metrics .m-row{display:grid;grid-template-columns:1.1fr 1fr 1fr .85fr;align-items:center;padding:12px 2px;border-bottom:1px solid #e6e8eb;font-size:13px}
+#metrics .m-row span:last-child{text-align:right}
+#metrics dialog{width:min(590px,94vw);max-height:85dvh;overflow:auto;padding:22px;border:1px solid #e6e8eb;border-radius:14px;color:inherit;background:#fff}
+#metrics dialog::backdrop{background:#14151a52}
+#metrics dialog[open],#metrics article{animation:fm2in .2s ease-out}
+#metrics .m-rule{border-top:1px solid #e6e8eb;padding-top:15px;margin-top:12px}
+#metrics .m-link{padding:0;font-weight:500}
+@keyframes fm2in{from{opacity:0;transform:translateY(5px)}}
+@keyframes fm2bar{from{transform:scaleX(.05)}}
+@container(max-width:740px){
+#metrics article{padding-top:22px}
+#metrics .m-box{padding:16px}
+#metrics .m-grid{gap:5px;margin-top:18px}
+#metrics .m-grid .m-box{padding:12px 7px}
+#metrics .m-grid svg{display:none}
+#metrics strong{font-size:clamp(16px,5cqw,24px)}
+#metrics .m-grid small{font-size:11px}
+#metrics .m-toggle button{min-height:44px}
+#metrics dialog{padding:14px}
+#metrics .m-row{font-size:12px}
+#metrics .m-row time{max-width:48px}
+}
+@media(prefers-reduced-motion:reduce){#metrics *{animation:none!important;transition:none!important}}
+</style>
+<article>
+<div class="m-head"><div><h1>经营分析</h1><small>2026 年 11 月 · 按签收时间 · 模拟数据</small></div><button class="m-dark" data-m="draft">${icon('FileText',16)} 月报草稿</button></div>
+<div class="m-grid">${[['签收量','400','2 条线路',icon('PackageCheck',17)],['晚到量','20','晚到率 5.00%',icon('Clock3',17)],['准时签收率','95.00%','380 笔准时',icon('CircleCheck',17)]].map(([name,n,sub,ic],i)=>`<div class="m-box"><small class="m-head">${name}${ic}</small><strong class="${i===1?'m-risk':''}">${n}</strong><small>${sub}</small></div>`).join('')}</div>
+<section class="m-box">
+<div class="m-head"><h2>线路时效对比</h2><div class="m-toggle"><button data-m="rate">晚到率</button><button data-m="count">晚到量</button></div></div>
+<div id="fm2bars" aria-live="polite"></div>
+<small class="m-rule">点选线路核对晚到订单。全量晚到率 = 20 ÷ 400 = 5.00%。</small></section>
+<section class="m-box" style="margin-top:16px"><h2>${icon('Sparkles',16)}　时效摘要</h2><p>深圳至上海晚到量较多，共 12 笔。广州至北京晚到率较高，为 8.00%，是前者的 2 倍。</p><button class="m-link" data-m="B">核对广州至北京的 8 笔订单 ${icon('ArrowRight',15)}</button></section>
+<dialog aria-label="月报与数据复核"></dialog>
+</article>`;
+  const dlg=root.querySelector('dialog');
+  const label=r=>r.from+' '+icon('ArrowRight',14)+' '+r.to;
+  function draw(){
+    root.querySelector('[data-m=rate]').setAttribute('aria-pressed',rate);
+    root.querySelector('[data-m=count]').setAttribute('aria-pressed',!rate);
+    const val=r=>rate?r.k/r.n*100:r.k;
+    root.querySelector('#fm2bars').innerHTML=[...routes].sort((a,b)=>val(b)-val(a)).map(r=>`<button class="m-route" data-m="${r.id}"><span class="m-head"><b>${label(r)}</b><b>${rate?pct(r):r.k+' 笔'} ${icon('ChevronRight',15)}</b></span><span class="m-track"><i style="width:${val(r)/(rate?10:15)*100}%"></i></span><span class="m-head" style="color:#686e76;font-size:12px"><span>签收 ${r.n} 笔 · 晚到 ${r.k} 笔</span><span>${rate?'0 – 10%':'0 – 15 笔'}</span></span></button>`).join('');
+  }
+  function show(k,back){
+    const r=routes.find(r=>r.id===k);
+    dlg.innerHTML=`<div class="m-head"><h2>${r?label(r)+' · 晚到明细':'11 月运输时效月报 · 草稿'}</h2><button data-m="close" aria-label="关闭">${icon('X',18)}</button></div>
+<small>2026 年 11 月 · 北京时间 · 模拟数据</small>`+(r?`<p>晚到率　${r.k} ÷ ${r.n} = <b>${pct(r)}</b></p>
+<div class="m-row"><span>订单号</span><span>约定送达</span><span>实际签收</span><span>晚到</span></div>
+${Array.from({length:r.k},(_,i)=>{
+const h=1+i*7%12,d='11/'+pad(2*i+1);
+return `<div class="m-row"><span>FM11${k}${pad(i+1)}</span><time>${d} 09:00</time><time>${d} ${pad(9+h)}:00</time><span class="m-risk">${h} 小时</span></div>`
+}).join('')}${back?'<button data-m="draft">返回月报草稿</button>':''}`:`<h2 class="m-rule">签收概况</h2><p>两条线路签收 400 笔。其中 380 笔按时送达，准时签收率为 95.00%。其余 20 笔实际签收时间晚于约定，晚到率为 5.00%。</p>
+<h2 class="m-rule">线路复核</h2>
+${routes.map(r=>`<button class="m-route" data-m="${r.id}"><span class="m-head"><b>${label(r)}</b><span>${r.k} / ${r.n} · ${pct(r)} ${icon('ChevronRight',15)}</span></span></button>`).join('')}
+<h2 class="m-rule">跟进建议</h2><p>优先核对广州至北京 8 笔晚到记录的揽收与中转时间。仅凭签收时间无法确定延误责任。</p>`);
+    if(!dlg.open)dlg.showModal();
+    dlg.scrollTop=0;
+    dlg.querySelector('button').focus();
+  }
+  root.onclick=e=>{
+    const key=e.target.closest('[data-m]')?.dataset.m;
+    if(!key)return;
+    if(key==='close')dlg.close();
+    else if(key==='rate'||key==='count'){rate=key==='rate';draw()}
+    else show(key,dlg.open);
+  };
+  draw();
+}
+
+function modal(title,body){
+ dlg.innerHTML=`<div class="spread"><h2 id="modalTitle">${title}</h2>${tool('close','X','关闭')}</div>${body}`;
+ dlg.setAttribute('aria-labelledby','modalTitle');if(!dlg.open)dlg.showModal()
+}
+function render(){
+ shell();
+ main.innerHTML=page==='chat'?chat():selected?detail():page==='home'?home():page==='metrics'?'<div class="intro" id="metrics"></div>':page==='ship'?'<div class="intro" id="shipping"></div>':page==='mine'?myOrders():management();
+ main.scrollTop=0;
+ if(page==='ship')mountShip();
+ if(page==='metrics')mountMetrics();
+ if($('log'))$('log').scrollTop=$('log').scrollHeight;
+}
+function menu(open){$('side').classList.toggle('open',open);$('shade').classList.toggle('open',open);$('work').inert=open}
+function go(v){page=v;tableUp=false;selected='';listFilter=reset();if(page==='alerts')listFilter.limit=0;render()}
+function changeRole(c){if(c===customer())return;if(selected&&selectedOrder().mine){page=c?'mine':'orders';listFilter=reset();render()}else go(c?'ship':'home')}
+function update(f){if(page==='chat'){filter=f;thread.push({bot:true,txt:`已应用筛选，当前共 ${rows(f).length} 笔。`,filters:condition(f)});tableUp=true}else listFilter=f;render()}
+function handleClick(e){
+ if(e.target===$('shade'))menu(false);
+ const el=e.target.closest('[data-do]');if(!el||el.closest('#shipping,#metrics'))return;
+ const [act,v]=el.dataset.do.split(':');menu(false);
+ if(act==='go'){if(page==='ship'&&v==='ship')return;go(v)}
+ if(act==='menu'){menu(true);$('side').querySelector('button').focus()}
+ if(act==='side')$('app').classList.toggle('shut');
+ if(act==='reset')modal('重置本次演示？','<p class="notice">页面中的模拟订单、草稿、跟进记录与会话将清空。</p>'+btn('reload','确认重置','','primary'));
+ if(act==='reload')location.reload();
+ if(act==='close')dlg.close();
+ if(act==='new'){thread=[];filter=reset();go('home')}
+ if(act==='ask')ask(v);
+ if(act==='swap')changeRole(!customer());
+ if(act==='customer')changeRole(true);
+ if(act==='enterprise')changeRole(false);
+ if(act==='ref')modal('设计参考',`<p class="sub">以下链接在新标签页打开。</p><div class="refgrid">${refs.map(([n,t,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer"><span><b>${n}</b><small>${t}</small></span>${I('ArrowUpRight',17)}</a>`).join('')}</div>`);
+ if(act==='guide')modal('试用 FlowMind · V0.2',`<div class="guide"><p>浏览器内模拟，不调用真实模型。仅使用虚构资料，刷新页面会重置演示。</p><b>01　查单和跟进</b><p>选择“上海逾期订单”，再问“只看超过一天的”。可以切换到北京，打开详情登记跟进。</p><b>02　从发货到派单</b><p>切到客户端，使用示例并补充体积。提交后按页面提示切换视角，先由企业报价，再由客户接受，最后企业派单。</p><b>03　复核月报</b><p>经营分析页可比较线路的晚到量和晚到率，查看生成月报时采用的订单样本。</p></div>${btn('ref','查看设计参考','BookOpen','ghost')}`);
+ if(act==='show'||act==='hide'){tableUp=act==='show';render()}
+ if(act==='full'){page='orders';listFilter={...filter};render()}
+ if(act==='clear')update({...reset(),limit:page==='alerts'?0:-1});
+ if(act==='noid')update({...active(),id:''});
+ if(act==='detail'){selected=v;tableUp=true;render()}
+ if(act==='back'){selected='';render()}
+ if(['follow','quote','accept','decline','dispatch'].includes(act))openAction(act)
+}
+function move(action){
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return action();
+ if(document.documentElement.dataset.moving)return action();
+ document.documentElement.dataset.moving='yes';const transition=document.startViewTransition(action);transition.finished.finally(()=>delete document.documentElement.dataset.moving)
+}
+document.addEventListener('click',e=>{
+ let act=e.target.closest('[data-do]')?.dataset.do?.split(':')[0];
+ if(['detail','go','customer','enterprise','swap','back','ask','side','show','hide','new','full'].includes(act))move(()=>handleClick(e));else handleClick(e)
+});
+document.addEventListener('change',e=>{let key=e.target.dataset.filter;if(!key||e.target.closest('#shipping,#metrics'))return;update({...active(),[key]:key==='limit'?Number(e.target.value):e.target.value})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('open')){menu(false);$('top').querySelector('button').focus()}if(e.target.id==='prompt'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(e.target.value)}});
+document.addEventListener('submit',e=>{if(e.target.id==='ask'){e.preventDefault();ask($('prompt').value)}if(e.target.id==='search'){e.preventDefault();update({...active(),id:$('q').value.trim()})}if(e.target.id==='commit'){e.preventDefault();commit(e.target)}});
+window.addEventListener('resize',()=>{if(innerWidth>1020)menu(false)});
+render();
+
+</script>
+</body></html>

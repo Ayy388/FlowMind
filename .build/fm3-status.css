@@ -1,0 +1,50 @@
+/* 同一语义在企业端、客户端和经营分析中共用一组文字色与底色。 */
+:root{--bar-late:#cf555b}
+[data-tone="slate"]{--tone:#505965;--tint:#f1f3f5}
+[data-tone="amber"]{--tone:#92520d;--tint:#fff4d9}
+[data-tone="blue"]{--tone:#1b59b6;--tint:#eaf3ff}
+[data-tone="violet"]{--tone:#6841bb;--tint:#f2edff}
+[data-tone="green"]{--tone:#11724f;--tint:#e6f7ee}
+[data-tone="red"]{--tone:#b42e38;--tint:#ffeff0}
+[data-tone],.hero p b[data-tone],.nextBox p[data-tone],.tr .status[data-tone]{color:var(--tone)}
+.signal{display:inline-flex;align-items:center;gap:6px;line-height:1.5;font-weight:500;justify-self:start;max-width:100%}
+.signal svg{stroke-width:1.9}
+.tag.signal,.counter[data-tone],.tasks h2 .counter[data-tone]{background:var(--tint);color:var(--tone)}
+.tag.signal{font-size:13px;padding:4px 9px;border-radius:7px;gap:6px}
+.counter[data-tone]{min-height:20px;padding:0 5px;font-weight:600}
+.timing,.progress,.fare{font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.caseProgress{display:grid;gap:2px;padding:7px 0}
+.caseProgress .lateNote{font-size:12px;gap:4px}
+.lateNote svg{width:13px;height:13px}
+.detailState{font-weight:600}
+.track[data-tone] .step{color:var(--ink)}
+.track[data-tone] .step:first-child b{color:var(--tone)}
+.track[data-tone] .step:first-child:before{background:var(--tone);box-shadow:0 0 0 4px var(--tint)}
+.statusKey{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:18px 0}
+.statusKey .signal{width:100%;padding:7px 3px}
+.table{container-type:inline-size}
+.tr .status.tag{white-space:nowrap}
+@container(width > 560px){
+ .table .tr,.table .th{grid-template-columns:1fr 1.24fr 1.05fr 1fr 15px}
+ .table .tr .status{display:inline-flex}
+ .table .th .status{display:block}
+}
+@container(max-width:560px){
+ .th .status{display:none}
+ .tr,.th,.res .tr,.res .th{grid-template-columns:minmax(75px,1fr) minmax(80px,1.28fr) minmax(88px,1fr) 13px;gap:2px 6px;padding:0 10px}
+ .tr,.res .tr{grid-template-areas:"id route outcome more" "stage route outcome more";grid-template-rows:1fr 1fr;min-height:64px}
+ .tr>b{grid-area:id;align-self:end}
+ .tr .route{grid-area:route;gap:4px}
+ .tr .route svg{margin:0}
+ .tr .status.tag,.res .tr .status.tag{grid-area:stage;display:inline-flex;align-self:start;min-height:0;font-size:12px;gap:4px;background:transparent;padding:0}
+ .tr .status svg,.tr .timing svg,.tr .progress svg{width:13px;height:13px}
+ .tr .timing,.tr .caseProgress,.tr .fare{grid-area:outcome;font-size:12px}
+ .tr .timing,.tr .progress{gap:4px;font-size:12px}
+ .tr .chev{grid-area:more}
+}
+@container(max-width:315px){
+ .tr,.th,.res .tr,.res .th{grid-template-columns:74px minmax(72px,1fr) 86px 11px;padding:0 6px;gap:2px 4px}
+ .tr .route{gap:2px}
+ .tr .timing,.tr .status.tag,.res .tr .status.tag,.caseProgress .lateNote{font-size:11px;gap:3px}
+}
+@media(max-width:380px){.statusKey .signal{font-size:12px;gap:4px}.statusKey{gap:7px}}

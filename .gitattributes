@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# 历史文档的 SHA-256 和原型生成结果按原始字节核对，保留原有换行。
+/docs/历史基线/** -text
+/docs/*.html -text
+/.build/* -text

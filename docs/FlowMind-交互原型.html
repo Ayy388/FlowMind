@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FlowMind · 智流 ｜ 交互原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1a1b1f;background:white;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--ink:#17181a;--muted:#73767e;--line:#e9eaec;--red:#b44232;font-variant-numeric:tabular-nums}button,select,input,textarea{font:inherit;color:inherit}button,a,select{cursor:pointer;touch-action:manipulation}button,a{transition:transform .16s,opacity .16s}button{padding:0;background:none;border:none;text-align:left}button:active,a:active{transform:scale(.975)}button:disabled{opacity:.4;cursor:default}button:hover,a:hover{opacity:.77}svg{flex:none;vertical-align:middle}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #60646c;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.34;letter-spacing:-.8px}h2{font-size:18px;letter-spacing:-.3px}h3{font-size:15px}small,.sml{font-size:12px;color:var(--muted)}.sub{color:var(--muted);font-size:13px}.flex,.spread,.action,.primary,.ghost,.navbtn,.logo,.chip,.ico,.counter,.bubble,.kicker,.tag,.tabs{display:flex;align-items:center;gap:9px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.ico{width:34px;height:34px;justify-content:center;border-radius:8px}.ico:hover,.ghost:hover,.navbtn:hover,.tr:hover,.chip:hover,a:hover{background:#f4f4f5;opacity:1}.action,.primary,.ghost,.chip,.tag{font-size:13px;border-radius:9px;min-height:36px;padding:7px 13px;justify-content:center}.primary{background:var(--ink);color:#fff}.ghost,.chip,select{border:1px solid #e1e2e5;background:white}.tag{min-height:24px;padding:2px 7px;border-radius:5px;font-size:12px;background:#f5f6f7;color:#53565b;white-space:nowrap}.alert{background:#fdf1ed;color:var(--red)}.red{color:var(--red)}
+#app{display:grid;grid-template-columns:221px minmax(0,1fr);height:100dvh;overflow:hidden}#side{display:flex;flex-direction:column;padding:22px 14px 16px;gap:4px;background:#f8f9fa;border-right:1px solid var(--line);overflow:auto}.logo{font-size:19px;font-weight:700;letter-spacing:-.6px;padding:0 9px 22px}.logo small{font-size:13px;font-weight:500;letter-spacing:1px}.logo i,.spark{height:31px;width:31px;display:grid;place-items:center;color:white;background:var(--ink);border-radius:10px}.navbtn{color:#50535b;padding:10px 12px;border-radius:9px;gap:11px;width:100%;font-size:14px;min-height:40px}.navbtn.on{background:#e9ebed;color:#161719;font-weight:600}.counter{margin-left:auto;background:#ededee;color:#5c6066;font-size:11px;min-width:20px;justify-content:center;border-radius:6px}.on .counter{background:white}.navlabel,.kicker{font-size:12px;letter-spacing:.25px;color:var(--muted)}.navlabel{padding:22px 12px 6px}.foot{margin-top:auto;padding-top:30px}.identity{border-top:1px solid #e8e9eb;padding:16px 6px 1px;display:flex;align-items:center;gap:10px;margin-top:10px}.av{width:32px;height:32px;background:#e2e5e8;display:grid;place-items:center;border-radius:50%;font-weight:600}#work{min-width:0;display:flex;flex-direction:column;height:100dvh}#top{min-height:61px;padding:0 29px;border-bottom:1px solid #f2f2f3;font-size:13px}#content{flex:1;min-height:0;overflow:auto}#shipping{height:100%;overflow:auto}.page{max-width:1070px;padding:42px 44px 60px;margin:auto}.home{max-width:870px;margin:0 auto;padding:clamp(42px,9vh,106px) 36px 48px;position:relative}.hero{position:relative;min-height:121px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;margin-bottom:19px}.hero h1{font-size:33px;font-weight:600;letter-spacing:-1.1px;margin-bottom:10px}.hero p{color:#6c7076;font-size:15px}.scene{width:39%;position:absolute;right:0;bottom:-19px;color:#585e68;pointer-events:none}.scene svg{width:100%;height:auto}
+.composer{border:1px solid #dfe0e3;background:white;border-radius:19px;box-shadow:0 5px 16px #18203008,0 1px 3px #18203004;padding:16px 16px 13px;position:relative}.composer:focus-within{border-color:#95989e}.composer textarea{display:block;width:100%;outline:0;border:0;background:none;resize:none;height:65px;font-size:15px;line-height:1.55;padding:1px 3px}.composer textarea::placeholder{color:#8b8f96}.send{background:var(--ink);color:#fff;width:35px;height:35px;border-radius:11px;justify-content:center;display:grid;place-items:center}.suggest{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}.chip{color:#42464c;border-radius:20px;font-size:13px;min-height:35px;padding:6px 13px}.tasks{margin-top:50px}.tasks>.spread{margin-bottom:14px}.tasks h2{font-size:16px}.count{color:#868a91;font-weight:400;margin-left:7px;font-size:14px}
+.table{width:100%}.tr,.th{display:grid;grid-template-columns:1.05fr 1.7fr 1.28fr 1.1fr 16px;gap:12px;min-height:63px;align-items:center;border-bottom:1px solid var(--line);width:100%;padding:0 12px;font-size:13px}.tr .tag{justify-self:start}.tr b{font-size:13px;font-weight:600}.th{color:var(--muted);font-size:12px;min-height:38px;background:#f8f9fa;border-radius:8px;border:none}.route{display:flex;gap:8px;align-items:center}.route svg,.chev{color:#969ba3}.title{margin-bottom:24px}.title p{margin-top:6px}.filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 22px}select,.filter input,.field{padding:8px 10px;border-radius:8px;font-size:13px;background:white;border:1px solid #dddfe3;max-width:100%}.filter input{width:160px}.filter .action{padding:6px;color:#656a70}
+.split{display:grid;grid-template-columns:minmax(320px,39%) minmax(0,1fr);height:100%;min-height:0}.talk{display:flex;flex-direction:column;padding:24px;min-width:0;min-height:0;border-right:1px solid var(--line)}.messages{flex:1;overflow:auto;padding:20px 0;min-height:100px}.msg{margin:0 2px 22px;line-height:1.85;overflow-wrap:anywhere}.msg.me{margin-left:auto;max-width:90%;width:fit-content;background:#f3f4f5;padding:9px 14px;border-radius:16px 16px 4px 16px}.bot{display:flex;align-items:flex-start;gap:10px}.spark{width:26px;height:26px;border-radius:8px;flex:none}.talk .composer{padding:12px;border-radius:14px;margin-top:12px}.talk .composer textarea{height:53px;font-size:14px}.talk .chip{font-size:12px;padding:4px 10px}.res{padding:28px;min-width:0;overflow:auto;container-type:inline-size}.res .sub{margin-top:6px}.res .tr,.res .th{padding-left:6px;padding-right:6px}
+.empty{text-align:center;color:var(--muted);padding:48px 12px}.empty p{margin:12px auto}.track{margin:26px 0 22px}.step{display:flex;gap:15px;position:relative;min-height:69px}.step:before{content:'';display:block;flex:none;margin-top:6px;width:8px;height:8px;background:#c9cdd2;border-radius:50%}.step:first-child:before{background:#15171a}.step:not(:last-child):after{content:'';position:absolute;top:18px;left:3px;bottom:-4px;border-left:1px solid #ddd}.step p{margin-top:3px}.box{padding:20px;border:1px solid var(--line);border-radius:14px;margin:16px 0}.box .spread+.spread{margin-top:14px}.box p{margin:7px 0}.notice{padding:12px 14px;background:#f8f9fa;border-radius:10px;font-size:13px;margin:15px 0}.back{margin-bottom:22px;color:#62666d;font-size:13px;min-height:32px}.tabs{gap:3px;background:#f1f2f3;border-radius:9px;padding:3px;width:fit-content}.tabs button{color:#65686e;border-radius:7px;padding:7px 14px;font-size:13px}.tabs button.on{background:white;color:#111;box-shadow:0 1px 3px #0001}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:22px 0;margin:18px 0 26px}.metrics>div{padding-left:20px;border-left:1px solid var(--line)}.metrics>div:first-child{padding:0;border:none}.metrics strong{display:block;font-size:28px;letter-spacing:-.6px;margin-top:5px}.bar{height:10px;background:#f3f4f6;border-radius:4px;margin-top:12px;overflow:hidden}.bar div{height:100%;background:#424953;border-radius:4px;transform-origin:left;animation:grow .34s ease-out}.barrow{display:block;width:100%;margin:24px 0}.refgrid a{display:flex;align-items:center;justify-content:space-between;padding:14px 6px;border-bottom:1px solid var(--line);gap:10px}.refgrid small{display:block;margin-top:3px}.refgrid{margin-top:12px}
+dialog{width:min(520px,94vw);border:1px solid #eee;box-shadow:0 14px 44px #17191f15;border-radius:17px;padding:24px;max-height:88dvh;color:inherit}dialog::backdrop{background:#11182048}dialog .field{width:100%;font-size:14px;resize:vertical}dialog .primary{width:100%;margin-top:18px}#shade,.mob{display:none}.intro,dialog[open],.msg,.tr,.box{animation:appear .23s ease-out}.leave{animation:away .14s ease-in forwards!important}@keyframes appear{from{opacity:0;transform:translateY(5px)}}@keyframes away{to{opacity:0;transform:translateY(-3px)}}@keyframes grow{from{transform:scaleX(.01)}}
+@container(max-width:520px){.th,.tr{grid-template-columns:1fr 1.5fr 1fr 16px;gap:6px}.tr .status,.th .status{display:none}}
+@media(max-width:1150px){.split{grid-template-columns:350px minmax(0,1fr)}.talk,.res{padding:18px}.hero p{max-width:62%}}
+@media(max-width:1020px){#app{display:block}#side{display:none;position:fixed;inset:0 auto 0 0;z-index:6;width:245px}#side.open{display:flex;animation:appear .19s}#shade.open{display:block;background:#13161a55;position:fixed;inset:0;z-index:5}.mob{display:flex}.desk{display:none}#top{padding:0 17px}.page{padding:26px 22px}.narrow{display:none}}
+@media(max-width:860px){.split{display:block}.talk,.res{height:100%;border:none}.split.tableUp .talk,.split:not(.tableUp) .res{display:none}.split .mob{display:flex}}
+@media(min-width:861px){.split .mob{display:none}}
+@media(max-width:680px){button:not(.tr),.chip,.ico,.send,select,.back,.navbtn,a{min-height:44px;min-width:44px}input,textarea,select,.composer textarea,.talk .composer textarea,.field,.filter input,dialog .field{font-size:16px}.home{padding:30px 17px}.hero h1{font-size:26px}.hero{min-height:110px}.hero p{font-size:13px}.scene{width:40%}.suggest{gap:7px}.chip{font-size:12px;padding:5px 10px}.th,.tr{grid-template-columns:1fr 1.5fr 1fr 15px;padding:0 5px;gap:6px}.tr .status,.th .status{display:none}.tasks{margin-top:30px}.tasks>.spread{margin-bottom:8px}.route{gap:4px}.page,.res,.talk{padding:18px 15px}h1{font-size:25px}.metrics strong{font-size:21px}.metrics>div{padding-left:9px}.box{padding:15px}.box .spread,.title{flex-wrap:wrap}.filter{gap:6px}.filter select{padding:6px}.tag{white-space:normal}.mobilehide{display:none}#top{padding:0 11px}dialog{padding:18px}.tabs button{padding:6px 12px}.filter input{width:100%}.logo{padding-right:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:1020px){.navbtn,.ico,.chip,.primary,.ghost,.action,.send,.tabs button,.back,.filter select{min-height:44px;min-width:44px}.field,.filter input,.composer textarea,.talk .composer textarea,.filter select,dialog .field{font-size:16px}#shipping button,#shipping .ship-tabs button,#shipping input{min-height:44px!important}#shipping input{font-size:16px!important}}
+@media(max-width:580px){#shipping .ship-phone{grid-column:auto!important}#shipping .ship-fields:has(.ship-phone){grid-template-columns:1fr!important}.tasks>.spread{gap:3px}.logo .sml{display:none}}
+@media(max-width:360px){.hero h1{font-size:23px}.hero p{font-size:12px}.route{gap:2px}.tr,.th{font-size:12px}.metrics strong{font-size:18px}.tag{font-size:11px}.res>.spread{gap:0}.res h2{font-size:15px}}
+@media(min-width:1100px){.home{padding-top:clamp(28px,7vh,84px)}.tasks{margin-top:38px}}
+@media(prefers-reduced-motion:no-preference){@supports(view-transition-name:none){::view-transition-old(root){animation:away .13s ease both}::view-transition-new(root){animation:appear .2s ease both}}}
+</style></head><body>
+<div id="app"><div id="shade"></div><aside id="side"></aside><div id="work"><header class="spread" id="top"></header><main id="content"></main></div></div>
+<dialog id="modal"></dialog>
+<script>
+/*ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const glyphs={"Receipt":"<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","MessagesSquare":"<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/><path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"/>","BellRing":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","PanelsTopLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","Truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","PackageSearch":"<path d=\"M12 22V12\"/><path d=\"M20.27 18.27 22 20\"/><path d=\"M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/><circle cx=\"18.5\" cy=\"16.5\" r=\"2.5\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","ChartSpline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","SquarePen":"<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","ClipboardPenLine":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.5\"/><path d=\"M16 4h2a2 2 0 0 1 1.73 1\"/><path d=\"M8 18h1\"/><path d=\"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"}; function icon(name,size=18){if(!glyphs[name])throw Error("icon "+name);return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`}
+function mountShip(){
+  const root=document.getElementById('shipping');
+  const example='广州发 10 箱衣服到北京，重 200 公斤';
+  const after=(days)=>{
+    const d=new Date(Date.now()+86400000*days);
+    return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+  };
+  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const base={from:'广州',to:'北京',goods:'衣服',count:10,weight:200,volume:'',sender:'林女士',receiver:'陈先生',phone1:'020-00000000',phone2:'010-00000000',address1:'海珠区 · 示例仓 A 座',address2:'朝阳区 · 示例仓 B 座',expect:after(5)};
+  let d={...base},mode='ai',step=0,number=1;
+  root.innerHTML=`<style>
+  #shipping{height:100%;min-height:0;overflow:auto;background:#fff;font-size:14px;line-height:1.55;color:#17181a;container-type:inline-size}
+  #shipping *{box-sizing:border-box}
+  #shipping .ship-wrap{max-width:1070px;margin:auto;padding:34px clamp(18px,4cqw,44px) 65px;font-size:14px;line-height:1.6}
+  #shipping .ship-line{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  #shipping .ship-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(272px,1fr);gap:28px;align-items:start;margin-top:26px}
+  #shipping h1,#shipping h2,#shipping p{margin:0;color:inherit}
+  #shipping h1{font-size:26px;letter-spacing:-.6px;font-weight:650}
+  #shipping h2{font-size:15px;display:flex;align-items:center;gap:9px;font-weight:600}
+  #shipping small,#shipping label{font-size:13px;color:#686a72;display:block}
+  #shipping small{margin-top:5px}
+  #shipping .ship-panel{padding:22px;border:1px solid #e6e6ea;border-radius:16px}
+  #shipping button{font:inherit;display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:8px 14px;min-height:38px;font-size:13px;border:1px solid #e5e5e8;background:#fff;border-radius:9px;cursor:pointer;color:#191a1c;transition:transform .15s,opacity .15s}
+  #shipping button:active{transform:scale(.97)}
+  #shipping button:hover{opacity:.77}
+  #shipping button.ink{background:#17181a;color:white;border-color:#17181a}
+  #shipping input{font:inherit;color:#191a1c;display:block;border-radius:8px;background:#fff;border:1px solid #dedee2;padding:8px 11px;font-size:14px;min-width:0;width:100%;margin-top:5px;min-height:40px}
+  #shipping :focus-visible{outline:2px solid #494a4d;outline-offset:2px}
+  #shipping .ship-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 13px;margin-top:15px}
+  #shipping .ship-wide{grid-column:1/-1}
+  #shipping hr{border:0;border-top:1px solid #ededf0;margin:23px 0}
+  #shipping .ship-tabs{display:flex;border-radius:11px;background:#f4f4f6;padding:3px}
+  #shipping .ship-tabs button{min-height:32px;background:transparent;border-color:transparent;color:#62636b;padding:5px 13px}
+  #shipping .ship-tabs button[aria-pressed=true]{color:#18181a;background:white;box-shadow:0 1px 4px #0001}
+  #shipping .ship-prompt{background:#f7f7f8;border-radius:12px;margin:17px 0;padding:16px;font-size:15px}
+  #shipping .ship-amount{font-size:29px;font-weight:630;letter-spacing:-.7px;font-variant-numeric:tabular-nums;margin:8px 0 0}
+  #shipping .ship-fees{display:grid;gap:11px;color:#666870;font-size:13px}
+  #shipping .ship-fees b{color:#222328;font-weight:550;font-variant-numeric:tabular-nums}
+  #shipping .ship-submit{width:100%;min-height:44px;margin-top:20px}
+  #shipping .ship-rail{position:sticky;top:16px}
+  #shipping .ship-success{text-align:center;max-width:475px;margin:65px auto}
+  #shipping .ship-success h1{margin:12px 0}
+  #shipping .ship-success p{margin-bottom:26px}
+  #shipping .ship-grid,#shipping .ship-success{animation:fmshipin .22s both}
+  @keyframes fmshipin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @container(max-width:780px){#shipping .ship-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}#shipping .ship-rail{position:static}#shipping .ship-wrap{padding-top:20px}#shipping .ship-panel{padding:17px}}
+  @container(max-width:580px){#shipping button,#shipping .ship-tabs button,#shipping input{min-height:44px}#shipping input{font-size:16px}#shipping .ship-tabs{width:100%}#shipping .ship-tabs button{flex:1}#shipping .ship-fields{gap:12px 8px}#shipping .ship-phone{grid-column:1/-1}#shipping h1{font-size:23px}}
+  @media(prefers-reduced-motion:reduce){#shipping *{animation:none!important;transition:none!important}}
+  </style><div class="ship-wrap"></div>`;
+  const box=root.querySelector('.ship-wrap');
+  const field=(key,label,opt='',c='')=>`<label class="${c}">${label}<input name="${key}" value="${esc(d[key])}" required ${opt}></label>`;
+  const money=n=>'¥'+n.toFixed(2);
+  const city=s=>s.trim().replace(/市$/,'');
+  function update(){
+    const yes=city(d.from)==='广州'&&city(d.to)==='北京';
+    const a=Number(d.weight)*2,b=Number(d.volume)*400;
+    const ready=a>0&&b>0&&yes&&step>0;
+    const line=(key,val)=>`<div class="ship-line"><span>${key}</span><b>${val}</b></div>`;
+    box.querySelector('[data-fees]').innerHTML=`<h2>${icon('Receipt',18)} 运费估算</h2>
+    <div class="ship-amount">${ready?money(Math.max(a,b,100)):yes?'待估算':'需人工报价'}</div>
+    <small>${ready?'参考运费 · 预计揽收后 3–5 天送达':yes?'补齐重量与体积后自动计算':'这条线路暂无模拟运价，仍可提交'}</small>
+    <hr>
+    <div class="ship-line" style="gap:6px;justify-content:flex-start;font-size:16px;font-weight:600;overflow-wrap:anywhere">${esc(d.from)} ${icon('ArrowRight',17)} ${esc(d.to)}</div>
+    <div class="ship-fees" style="margin-top:19px">
+      ${yes?line('重量价 · ¥2/kg',a>0?money(a):'待填写')+line('体积价 · ¥400/m³',b>0?money(b):'待填写')+line('最低运费','¥100.00'):''}
+    </div><hr><small>${yes?'三项取最高值。':''}审核后请确认正式运费及约定送达时间。</small>`;
+  }
+  const pair=(k,i)=>`<h2>${icon('MapPin',17)}${i===1?'发货信息':'收货信息'}</h2><div class="ship-fields">${field(k,'模拟联系人','pattern=".*\\S.*"')}${field('phone'+i,'模拟电话','inputmode="tel" pattern="[0-9\\-]{7,16}"','ship-phone')}${field('address'+i,'模拟地址','','ship-wide')}</div>`;
+  function draw(){
+    root.scrollTop=0;
+    if(step===3){
+      box.innerHTML=`<div class="ship-panel ship-success" role="status">${icon('CircleCheck',38)}<h1>订单已提交 · 待审核</h1><p>FM-DEMO-${String(number++).padStart(3,'0')}　${esc(d.from)} → ${esc(d.to)}<small>本次为模拟提交，未创建真实订单。</small></p><button type="button" data-act="reset">再试一单</button></div>`;
+      return;
+    }
+    box.innerHTML=`<div class="ship-line"><div><h1>我要发货</h1><small>模拟演示，请勿填写真实个人信息</small></div>
+    <div class="ship-tabs"><button data-act="ai" aria-pressed="${mode==='ai'}">${icon('Sparkles',15)} 智能录单</button><button data-act="manual" aria-pressed="${mode==='manual'}">手动填写</button></div></div>
+    <form autocomplete="off" class="ship-grid"><div class="ship-panel">
+      ${step<2?`<h2>${icon('Sparkles',17)} 从发货描述开始</h2><div class="ship-prompt">${example}</div>
+      ${step===0?`<div class="ship-line"><small>预置发货样例</small><button class="ink" data-act="sample" type="button">使用示例 ${icon('ArrowRight',16)}</button></div>`:
+      `<p>已识别 10 箱衣服，共 200 千克。总体积是多少？</p><div class="ship-fields">${field('volume','总体积（立方米）','type="number" step="any" min="0.001" placeholder="例如 1.5"','ship-wide')}</div><div class="ship-line" style="margin-top:14px"><button type="button" data-act="fill">填入 1.5 方</button><button class="ink">核对发货信息 ${icon('ArrowRight',16)}</button></div>`}`:
+      `<h2>${icon('Package',18)} 货物与线路</h2>
+      <div class="ship-fields">${field('from','发货城市')}${field('to','收货城市')}${field('goods','货物名称')}${field('count','件数','type="number" min="1"')}${field('weight','总重量（千克）','type="number" step="any" min="0.001"')}${field('volume','总体积（立方米）','type="number" step="any" min="0.001"')}${field('expect','期望送达时间','type="datetime-local" min="'+after(0)+'"','ship-wide')}</div><hr>
+      ${pair('sender',1)}<hr>${pair('receiver',2)}`}
+    </div><div class="ship-panel ship-rail"><div data-fees aria-live="polite"></div>
+    ${step===2?`<button class="ink ship-submit">确认提交模拟订单 ${icon('ArrowRight',16)}</button>`:''}</div></form>`;
+    update();
+  }
+  root.onclick=e=>{
+    const btn=e.target.closest('[data-act]'); if(!btn)return;
+    const act=btn.dataset.act;
+    if(act==='fill'){
+      d.volume='1.5';box.querySelector('[name=volume]').value='1.5';update();return;
+    }
+    if(act==='manual'){mode='manual';step=2;}
+    else if(act==='sample'){d={...base};step=1;}
+    else{mode='ai';d={...base};step=0;}
+    draw();
+  };
+  root.oninput=e=>{
+    const el=e.target;if(!el.name)return;
+    d[el.name]=el.value;
+    el.setCustomValidity(el.value&&!el.value.trim()?'请输入有效内容':'');
+    update();
+  };
+  root.onsubmit=e=>{
+    e.preventDefault();
+    if(step===2&&new Date(d.expect)<=new Date()){
+      const el=e.target.elements.expect;el.setCustomValidity('请选择未来的时间');el.reportValidity();return;
+    }
+    if(step===1||step===2){step++;draw();}
+  };
+  draw();
+}
+
+const $=s=>document.getElementById(s),main=$('content'),dlg=$('modal'),I=icon;
+const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const refs=[
+['Linear · 筛选器','自然语言转成可见、可修改的筛选条件','https://linear.app/docs/filters'],
+['assistant-ui · Artifacts','对话与独立工作区的分工','https://www.assistant-ui.com/examples/artifacts'],
+['assistant-ui · 表单助手','先预填，再由用户核对','https://www.assistant-ui.com/examples/form-demo'],
+['德邦 · 移动运费试算','寄收城市、总重量与总体积的层级','https://www.deppon.com/depponmobile/query/price1'],
+['shadcn/ui · 任务列表','紧凑表格、筛选与状态','https://ui.shadcn.com/examples/tasks'],
+['shadcn/ui · 数据看板','指标、趋势与数据明细','https://ui.shadcn.com/examples/dashboard'],
+['Beautiful UI','AI 工作台的输入与导航细节','https://www.beautifului.dev/'],
+['Transitions.dev','观察面板进入和退出时的衔接','https://transitions.dev/']];
+const orders=[['广州','上海',26,'运输中','昆山中转场','12 月 19 日 08:20'],['深圳','上海',24,'派送中','浦东配送中心','12 月 20 日 08:35'],['厦门','上海',3,'运输中','嘉兴分拨站','12 月 20 日 06:18'],['杭州','北京',30,'运输中','廊坊中转场','12 月 19 日 16:40'],['宁波','上海',0,'已签收','上海收货点','12 月 19 日 07:55']].map(([from,to,h,state,place,at],n)=>({id:'FM00'+(n+1),from,to,h,state,place,at,note:''}));
+const reset=()=>({city:'',limit:-1,id:''}),titles={home:'AI 工作台',chat:'AI 工作台',orders:'订单管理',alerts:'异常跟进',metrics:'经营分析',ship:'客户发货'};
+let page='home',filter=reset(),listFilter=reset(),thread=[],tableUp=false,selected='',mode='rate';
+const active=()=>page==='chat'?filter:listFilter;
+const rows=f=>orders.filter(o=>(!f.city||o.to===f.city)&&o.h>f.limit&&o.id.includes(f.id.toUpperCase()));
+function btn(a,label,ic='',cls='ghost'){return `<button type="button" data-do="${a}" class="${cls}">${ic?I(ic,16):''}${label}</button>`}
+const tool=(a,ic,title)=>`<button type="button" data-do="${a}" title="${title}" aria-label="${title}" class="ico">${I(ic,18)}</button>`;
+function shell(){
+const nav=(v,n)=>btn('go:'+v,titles[v]+(v==='alerts'?'<span class="counter">4</span>':''),n,'navbtn '+(v===page||v==='home'&&page==='chat'?'on':''));
+$('side').innerHTML=`<div class="logo"><i>${I('Layers',20)}</i>FlowMind <small>智流</small></div>${nav('home','Sparkles')}${thread.length?btn('go:chat','当前会话','MessagesSquare','navbtn'):''}<div class="navlabel">业务管理</div>${nav('orders','Package')+nav('alerts','BellRing')+nav('metrics','ChartNoAxesCombined')}<div class="navlabel">客户视角</div>${nav('ship','Send')}<div class="foot">${btn('ref','设计参考','PanelsTopLeft','navbtn')+btn('reset','重置演示','RotateCcw','navbtn')}<div class="identity"><div class="av">${page==='ship'?'林':'陈'}</div><div><b>${page==='ship'?'林女士':'陈一帆'}</b><div class="sml">${page==='ship'?'客户 · 发货预览':'业务经理 · 企业端'}</div></div></div></div>`;
+$('top').innerHTML=`<div class="flex"><span class="mob">${tool('menu','Menu','导航')}</span><span class="sub mobilehide">FlowMind</span><span class="sub mobilehide">${I('ChevronRight',14)}</span><b>${titles[page]}</b></div><div class="flex"><span class="sml">模拟演示</span>${tool('ref','BookOpen','参考网站')}</div>`;
+}
+function scene(){
+let buildings=[[66,24,23],[87,36,17],[105,49,15],[121,31,19],[141,51,12],[155,69,22],[182,43,21],[205,24,20],[229,34,11],[241,49,17],[260,30,19],[281,19,14]];
+return `<div class="scene" aria-hidden="true"><svg viewBox="0 0 324 132" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g stroke="#cdd2d8"><path d="M8 116H318M27 110h102M234 110h76"/>${buildings.map(([x,h,w])=>`<path fill="#fff" d="M${x} 109v-${h}h${w}v${h}"/>${Array.from({length:Math.floor(h/7)-1},(_,i)=>`<path d="M${x+4} ${109-h+5+i*7}h${w-8}"/>`).join('')}`).join('')}<path d="m167 40 0-9M210 105l6-59 4-25 4 25 6 59" fill="white"/><circle cx="220" cy="49" r="5" fill="white"/><circle cx="220" cy="79" r="11" fill="white"/><path d="M220 22V7M60 64h18M74 58h14M249 18h17M245 22h8"/></g><path stroke="#666c74" stroke-dasharray="3 5" d="M29 90Q45 20 133 24T289 68"/><g transform="translate(277,39)">${I('MapPin',24)}</g><g transform="translate(7,67)">${I('Package',24)}</g><g transform="translate(116 71) scale(3.05 2.15)" fill="white"><rect x="2" y="5" width="13" height="14" fill="white" stroke="white"/><path d="M15 10h5l2 4v5h-7Z" fill="white" stroke="white"/>${I('Truck',24).replace('stroke-width="1.7"','stroke-width="0.65"')}</g><g transform="translate(134 87)">${I('Layers',15)}</g></svg></div>`}
+function compose(isHome){
+return `<form class="composer" id="ask"><textarea id="prompt" aria-label="输入订单查询" maxlength="200" placeholder="${isHome?'查一下发往上海、逾期未签收的订单':'继续提问，或输入新的条件'}"></textarea><div class="spread"><div class="kicker">${I('Database',15)} 订单数据 · 5 笔样例</div><button class="send" aria-label="发送查询" title="发送查询">${I('ArrowUp',20)}</button></div></form>`}
+function suggest(a,l,ic){return btn('ask:'+a,l,ic,'chip')}
+function list(data){
+if(!data.length)return `<div class="empty">${I('PackageSearch',28)}<p>没有符合条件的订单</p>${btn('clear','清除筛选','RotateCcw','chip')}</div>`;
+return `<div class="table"><div class="th"><span>订单号</span><span>运输线路</span><span class="status">运输状态</span><span>${page==='alerts'?'跟进状态':'逾期时长'}</span></div>${data.map(o=>`<button data-do="detail:${o.id}" class="tr"><b>${o.id}</b><span class="route">${o.from}${I('ArrowRight',14)}${o.to}</span><span class="status">${o.state}</span><span class="tag ${o.h&&!o.note?'alert':''}">${page==='alerts'?(o.note?'处理中':'待处理'):o.h?o.h+' 小时':'准时签收'}</span><span class="chev">${I('ChevronRight',15)}</span></button>`).join('')}</div>`}
+function home(){
+return `<section class="home intro"><div class="hero"><h1>中午好，陈一帆</h1><p>今天有 ${orders.filter(o=>o.h&&!o.note).length} 笔逾期订单待跟进</p>${scene()}</div>${compose(true)}<div class="suggest">${suggest('查发往上海的逾期订单','上海逾期订单','MapPin')+suggest('查逾期超过一天的订单','逾期超过一天','Clock3')+btn('go:metrics','查看线路时效','ChartSpline','chip')}</div><section class="tasks"><div class="spread"><h2>待我跟进<span class="count">${orders.filter(o=>o.h&&!o.note).length}</span></h2>${btn('go:alerts','全部异常 '+I('ArrowUpRight',14),'','action')}</div>${orders.some(o=>o.h&&!o.note)?list(orders.filter(o=>o.h&&!o.note).sort((a,b)=>b.h-a.h)):'<p class="notice">待办都已跟进，可在异常页查看记录。</p>'}</section></section>`}
+function filters(f){
+const choice=(key,data)=>`<select aria-label="${key==='city'?'目的地':'逾期条件'}" data-filter="${key}">${data.map(([v,t])=>`<option value="${v}" ${v===f[key]?'selected':''}>${t}</option>`).join('')}</select>`;
+return `<div class="filter">${choice('city',[['','全部目的地'],['上海','发往上海'],['北京','发往北京']])}${choice('limit',page==='alerts'?[[0,'全部逾期'],[24,'逾期 > 24 小时']]:[[-1,'全部订单'],[0,'逾期未签收'],[24,'逾期 > 24 小时']])}${f.id?btn('noid',escapeHTML(f.id)+' ×','','chip'):''}${btn('clear','重置','','action')}</div>`}
+function result(){
+const d=rows(filter);return `<div class="spread"><span class="mob">${btn('hide','返回对话','ArrowLeft','action')}</span><h2>订单结果 <span class="count">${d.length} 笔</span></h2>${tool('full','Maximize2','进入订单管理')}</div><p class="sub">模拟查询时间 · 12 月 20 日 12:00</p>${filters(filter)}${list(d)}<p class="sub" style="margin-top:18px">修改条件后，下一轮提问会沿用当前筛选。</p>`}
+function chat(){
+return `<div class="split ${tableUp?'tableUp':''}"><section class="talk"><div class="spread"><h3>订单查询</h3>${btn('new','新对话','SquarePen','action')}</div><div class="messages" id="log" aria-live="polite">${thread.map(m=>`<div class="msg ${m.bot?'bot':'me'}">${m.bot?'<span class="spark">'+I('Layers',16)+'</span>':''}<span>${escapeHTML(m.txt)}</span></div>`).join('')}</div><div class="mob">${btn('show','查看当前结果 · '+rows(filter).length+' 笔','ListFilter','ghost')}</div><div class="suggest" style="margin:10px 0 0">${filter.limit===24?suggest('只看逾期的','全部逾期','Clock3'):suggest('只看超过一天的','只看超过一天的','Clock3')}${filter.city==='北京'?suggest('改看上海','改看上海','MapPin'):suggest('改看北京','改看北京','MapPin')}</div>${compose(false)}</section><section class="res">${result()}</section></div>`}
+function ask(txt){
+if(!txt.trim()&&page==='chat')return $('prompt').focus();txt=txt.trim()||'查发往上海的逾期订单';
+if(page!=='chat'){filter=reset();thread=[]}
+let f={...filter},reply='',valid=true;
+if(/取消|签收这|删除|派单|提交|修改订单/.test(txt)){valid=false;reply='此原型仅支持查询和跟进预览，不会直接改变订单。'}
+else if(/清空|清除|全部订单|重置/.test(txt))f=reset();
+else if(/上海.*北京|北京.*上海|不是|不要|以内|小于|未逾期|昨天|上个月|早于|晚于|不超过|广州|深圳|厦门|杭州|宁波|[0-9]+天/.test(txt)||(!/上海|北京|逾期|一天|24|FM00/i.test(txt))){valid=false;reply='这个示例只演示目的地、逾期条件和单号。试试“查上海逾期订单”或“改看北京”。本轮未更新筛选。'}
+else{if(/上海|北京/.test(txt))f.city=txt.match(/上海|北京/)[0];if(/一天|24/.test(txt))f.limit=24;else if(/逾期/.test(txt))f.limit=0;if(/FM00\d/i.test(txt))f={...reset(),id:txt.match(/FM00\d/i)[0].toUpperCase()}}
+if(valid){filter=f;let d=rows(f);reply=`${f.city?'发往'+f.city+'，':''}${f.limit===24?'逾期严格超过 24 小时，':f.limit===0?'逾期未签收，':''}共找到 ${d.length} 笔订单。`+(d.length===1?`${d[0].id} 当前${d[0].h?'逾期 '+d[0].h+' 小时':'已签收'}。`:d.length?'选择订单可查看运输轨迹。':'可以更改筛选条件。')}
+thread.push({txt},{bot:true,txt:reply});page='chat';tableUp=valid;selected='';render()
+}
+function management(){
+const f=listFilter;return `<section class="page intro"><div class="title"><h1>${titles[page]}</h1><p class="sub">12 月 20 日 12:00 · 选择订单查看轨迹与跟进记录</p></div><div class="spread wrap"><form id="search" class="flex"><input class="field" id="q" placeholder="输入单号，如 FM001" aria-label="查询单号" value="${escapeHTML(f.id)}"><button class="primary">查询</button></form><span class="sub">共 ${rows(f).length} 笔</span></div>${filters(f)}${list(rows(f))}</section>`}
+function detail(){
+const o=orders.find(x=>x.id===selected);
+return `<section class="page intro" style="max-width:790px">${btn('back','返回'+(page==='chat'?'查询结果':titles[page]),'ArrowLeft','back flex')}<div class="spread"><h1>${o.id}</h1><span class="tag ${o.h?'alert':''}">${o.h?'逾期 '+o.h+' 小时':'准时签收'}</span></div><section class="box"><div class="spread"><h2 class="route">${o.from}${I('ArrowRight',20)}${o.to}</h2><span>${o.state}</span></div><div class="spread"><span class="sub">约定送达</span><span>${o.h?'12 月 '+(o.h>12?'19':'20')+' 日 '+String((36-o.h)%24).padStart(2,'0')+':00':'12 月 19 日 08:00'}</span></div><div class="spread"><span class="sub">数据时点</span>12 月 20 日 12:00</div></section><h2>运输轨迹</h2><div class="track">${[[o.place+' · '+o.state,o.at],[o.from+'分拨中心 · 已发车','12 月 18 日 11:40'],[o.from+'仓 · 已揽收','12 月 18 日 09:15']].map(s=>`<div class="step"><div><b>${s[0]}</b><p class="sub">${s[1]}</p></div></div>`).join('')}</div>${o.h?`<div class="box"><div class="spread"><h3>逾期未签收</h3><span class="tag">${o.note?'处理中':'待处理'}</span></div><p class="sub">超过约定时间仍未登记签收，需向承运商核实进度。</p>${o.note?'<p>跟进记录 · '+escapeHTML(o.note)+'</p>':''}${btn('follow',o.note?'更新跟进':'开始跟进','ClipboardPenLine','primary')}</div>`:''}</section>`}
+function metrics(){
+let rate=mode==='rate',routes=[['深圳 → 上海',300,12],['广州 → 北京',100,8]].sort((a,b)=>rate?b[2]/b[1]-a[2]/a[1]:b[2]-a[2]);
+return `<section class="page intro"><div class="title"><h1>线路时效</h1><p class="sub">11 月月报 · 按签收时间统计 · 独立模拟样本</p></div><div class="metrics">${[['签收订单','400 笔'],['晚到订单','20 笔'],['准时签收率','95.00%']].map(z=>`<div><span class="sub">${z[0]}</span><strong>${z[1]}</strong></div>`).join('')}</div><div class="box"><div class="spread"><h2>线路比较</h2><div class="tabs">${btn('mode:rate','晚到率','',rate?'on':'')+btn('mode:count','晚到量','',rate?'':'on')}</div></div>${routes.map(([name,n,v])=>`<button class="barrow" data-do="source:${v}"><div class="spread"><b>${name}</b><span>${rate?v/n*100+'%':v+' 笔'} ${I('ChevronRight',15)}</span></div><div class="bar"><div style="width:${rate?v/n*1000:v/15*100}%"></div></div><div class="sub" style="margin-top:7px">签收 ${n} 笔 · 晚到 ${v} 笔</div></button>`).join('')}<p class="sub">选择一条线路，查看晚到订单依据。全量晚到率 20 ÷ 400 = 5.00%。</p></div><div class="box"><div class="flex">${I('Sparkles',18)}<h3>月报摘要 · 示例</h3></div><p>深圳至上海晚到量更多，共 12 笔。广州至北京晚到率更高，为 8%，是前者的两倍。</p><p class="sub">建议核对广州至北京的 8 笔晚到记录。现有数据不足以判断延误原因。</p></div></section>`}
+function modal(title,body){dlg.innerHTML=`<div class="spread"><h2>${title}</h2>${tool('close','X','关闭')}</div>${body}`;if(!dlg.open)dlg.showModal()}
+function render(){
+shell();main.innerHTML=selected?detail():page==='home'?home():page==='chat'?chat():page==='metrics'?metrics():page==='ship'?'<div class="intro" id="shipping"></div>':management();main.scrollTop=0;if(page==='ship')mountShip();if($('log'))$('log').scrollTop=$('log').scrollHeight;
+}
+function menu(open){$('side').classList.toggle('open',open);$('shade').classList.toggle('open',open);$('work').inert=open}
+function go(v){page=v;tableUp=false;selected='';listFilter=reset();if(page==='alerts')listFilter.limit=0;render()}
+function update(f){if(page==='chat'){filter=f;thread.push({bot:true,txt:`已应用筛选 · ${f.city||'全部目的地'}，${f.limit===24?'逾期超过 24 小时':f.limit===0?'逾期未签收':'全部订单'}，共 ${rows(f).length} 笔。`});tableUp=true}else listFilter=f;render()}
+document.addEventListener('click',e=>{
+if(e.target===$('shade'))menu(false);
+const el=e.target.closest('[data-do]');if(!el||el.closest('#shipping'))return;
+const [act,v]=el.dataset.do.split(':');menu(false);
+if(act==='go'){if(page==='ship'&&v==='ship')return;go(v)}
+if(act==='menu'){menu(true);$('side').querySelector('button').focus()}
+if(act==='reset')modal('重置本次演示？','<p class="notice">当前问答、跟进和发货草稿会清空。</p>'+btn('reload','确认重置','','primary'));if(act==='reload')location.reload();
+if(act==='close')dlg.close();
+if(act==='new'){thread=[];filter=reset();go('home')}
+if(act==='ask')ask(v);
+if(act==='ref')modal('设计参考',`<p class="sub">打开外部参考页 · 仅供交互与布局对照</p><div class="refgrid">${refs.map(([name,desc,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer"><span><b>${name}</b><small>${desc}</small></span>${I('ArrowUpRight',17)}</a>`).join('')}</div>`);
+if(act==='show'||act==='hide'){tableUp=act==='show';render()}
+if(act==='full'){page='orders';listFilter={...filter};render()}
+if(act==='clear')update({...reset(),limit:page==='alerts'?0:-1});
+if(act==='noid')update({...active(),id:''});
+if(act==='detail'){selected=v;render()}
+if(act==='back'){selected='';render()}
+if(act==='mode'){mode=v;render()}
+if(act==='source'){let n=Number(v);modal(n===8?'广州 → 北京':'深圳 → 上海',`<p class="sub">11 月晚到明细 · ${v} 笔模拟记录</p><div class="notice">晚到率 = ${v} ÷ ${n===8?100:300} = ${n===8?8:4}%</div>${Array.from({length:n},(_,i)=>`<div class="spread" style="padding:10px 0;border-bottom:1px solid #eee"><b>FM11${n===8?'B':'A'}${String(i+1).padStart(2,'0')}</b><span class="sub">11 月 ${i*2+1} 日 · 晚到 ${(i*7%16)+1} 小时</span></div>`).join('')}`)}
+if(act==='follow'){let o=orders.find(x=>x.id===selected);modal('登记跟进 · '+o.id,`<p class="sub" style="margin:10px 0">仅修改本次演示的异常状态，不改变运输状态。</p><label>内部跟进记录<textarea class="field" id="memo" maxlength="100" rows="3">${escapeHTML(o.note||'已联系承运商核实进度，等待回复。')}</textarea></label>${btn('save','确认记录','','primary')}`)}
+if(act==='save'){let val=$('memo').value.trim();if(!val)return $('memo').focus();orders.find(x=>x.id===selected).note=val;dlg.close();render()}
+});
+document.addEventListener('change',e=>{let key=e.target.dataset.filter;if(!key||e.target.closest('#shipping'))return;update({...active(),[key]:key==='limit'?Number(e.target.value):e.target.value})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('open')){menu(false);$('top').querySelector('button').focus()}if(e.target.id==='prompt'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(e.target.value)}});
+document.addEventListener('submit',e=>{if(e.target.id==='ask'){e.preventDefault();ask($('prompt').value)}if(e.target.id==='search'){e.preventDefault();update({...active(),id:$('q').value.trim()})}});
+render();
+
+</script>
+</body></html>
